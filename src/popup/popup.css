@@ -50,6 +50,11 @@ h1.title {
   -webkit-line-clamp: 3;
 }
 
+/* An English title still sits next to the badge in Arabic or Hebrew. */
+[dir="rtl"] h1.title {
+  text-align: right;
+}
+
 select.title {
   width: 100%;
   padding: 6px 8px;

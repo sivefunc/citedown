@@ -43,7 +43,7 @@ jobs:
       - run: bunx puppeteer browsers install ${{ matrix.browser }}
       - run: bun run e2e ${{ matrix.browser }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: matrix.browser == 'chrome'
         with:
-          name: shots-${{ matrix.browser }}
+          name: shots
           path: shots/

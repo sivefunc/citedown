@@ -105,8 +105,6 @@ async function launch(name: Name, downloads: string): Promise<Browser> {
         })
       : await launchBrowser({
           browser: "firefox",
-          // For the screenshots.
-          args: ["--remote-allow-system-access"],
           extraPrefsFirefox: {
             "browser.download.dir": downloads,
             "browser.download.folderList": 2,
@@ -181,17 +179,14 @@ class Session {
     }, selector);
   }
 
+  /** Only in Chrome: Firefox doesn't let automation take pictures of extension pages. */
   async shoot(name: string): Promise<void> {
-    const path = `${SHOTS}/${name}.png` as const;
-    try {
-      await this.#popup?.bringToFront();
-      await this.#popup?.screenshot({
-        path,
-        clip: { x: 0, y: 0, width: 340, height: 330, scale: 2 },
-      });
-    } catch (error) {
-      console.log(`  --  no screenshot of ${name}: ${String(error).slice(0, 120)}`);
-    }
+    if (name.startsWith("firefox")) return;
+    await this.#popup?.bringToFront();
+    await this.#popup?.screenshot({
+      path: `${SHOTS}/${name}.png`,
+      clip: { x: 0, y: 0, width: 340, height: 330, scale: 2 },
+    });
   }
 
   async end(): Promise<void> {
