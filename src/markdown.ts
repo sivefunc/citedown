@@ -184,7 +184,9 @@ export function toMarkdown(report: Report, options: Options, chatUrl: string): O
   ).trim();
 
   const notes =
-    options.links === "footnotes" && sources.count > 0 ? `\n\n${sources.notes.join("\n")}` : "";
+    options.links === "footnotes" && sources.notes.length > 0
+      ? `\n\n${sources.notes.join("\n")}`
+      : "";
   return {
     markdown: `${options.header ? writeHeader(report, chatUrl) : ""}${body}${notes}\n`,
     sources: sources.count,

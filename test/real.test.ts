@@ -67,9 +67,8 @@ describe.each(LIST)("$name", ({ name, reports }) => {
       const { markdown } = toMarkdown(report, FOOTNOTES, CHAT);
       const defined = [...markdown.matchAll(/^\[\^(\d+)\]: /gm)].map((match) => Number(match[1]));
       expect(defined).toEqual(Array.from(defined, (_, index) => index + 1));
-      const used = new Set(
-        [...markdown.matchAll(/\[\^(\d+)\](?!:)/g)].map((match) => Number(match[1])),
-      );
+      const text = markdown.replaceAll(/^\[\^\d+\]: /gm, "");
+      const used = new Set([...text.matchAll(/\[\^(\d+)\]/g)].map((match) => Number(match[1])));
       expect([...used].toSorted((left, right) => left - right)).toEqual(defined);
     }
   });

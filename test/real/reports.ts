@@ -39,5 +39,5 @@ export const count = (reports: Report[]): Counts[] =>
 export function download(link: string): Promise<Response> {
   const path = sharedPath(link);
   if (path === null) throw new Error(`${link} isn't a shared link`);
-  return fetch(`https://chatgpt.com${path}`);
+  return fetch(new URL(path, "https://chatgpt.com"));
 }

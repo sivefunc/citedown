@@ -22,7 +22,7 @@ const ALPHABETS: [RegExp, string][] = [
 /** Parts of the format, not of what the report says. */
 const KEEP =
   /\\[A-Za-z]+|<\/?(?:br|sub|sup|b|i|details|summary)\s*\/?>|^[ \t>]*(?:`{3,}|~{3,})[\w-]*|^[ \t>]*\d+[.)](?=\s)|\[\^?\d+\]|&[a-z]+;|【\d+†[^】\n]*】|\uE200(?:cite|filecite)[^\uE201]*\uE201|\uE200\w+/gmu;
-const ADDRESS = /(?:https?|file|browse|file-service):\/\/[^\s"'<>`\\|）】」]+/g;
+const ADDRESS = /(?:https?|file|browse|file-service):\/\/[^\s"'<>`\\|）【】」\uE000-\uF8FF]+/g;
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 const ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 
