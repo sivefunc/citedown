@@ -16,12 +16,27 @@ import { BUSES, LANES, RUNNING, type WidgetState } from "./fixture.ts";
 const ROOT = `${import.meta.dir}/..`;
 const SHOTS = `${ROOT}/shots`;
 const CHAT = "https://chatgpt.com/c/made-up";
+/** The test copy swaps this page for the popup, because automation can't open it in Firefox. */
 const OPENER = "https://chatgpt.com/open-popup";
 
 interface Widget {
   displayMode: string;
   widgetState: object;
 }
+
+/** What the popup shows, as told by test/remote.js. */
+interface Shown {
+  title: string;
+  meta: string;
+  status: string;
+  missing: string;
+  "notice-title": string;
+  footnotes: boolean;
+  reports: string[];
+}
+
+const isShown = (value: unknown): value is Shown =>
+  typeof value === "object" && value !== null && "notice-title" in value;
 
 /** Like ChatGPT: chat page → sandbox on another domain → blank frame that holds the report. */
 const chatHtml = (widgets: Widget[]): string =>
@@ -45,35 +60,29 @@ function check(condition: boolean, what: string): void {
   console.log(`  ok  ${what}`);
 }
 
-/** A tab can't be its own popup, so this copy of the extension reads the ChatGPT tab instead. */
+/** The built extension plus test/remote.js. Permissions stay as they are in the real one. */
 async function testCopy(name: Name): Promise<string> {
   const copy = await mkdtemp(join(tmpdir(), "citedown-"));
   await cp(`${ROOT}/dist/${name}`, copy, { recursive: true });
-  await Bun.write(
-    `${copy}/shim.js`,
-    `const query = chrome.tabs.query.bind(chrome.tabs);
-chrome.tabs.query = async () => (await query({})).filter((tab) => tab.url?.startsWith("${CHAT}"));`,
-  );
+  await cp(`${ROOT}/test/remote.js`, `${copy}/remote.js`);
   const html = await Bun.file(`${copy}/popup.html`).text();
   await Bun.write(
     `${copy}/popup.html`,
-    html.replace('<script type="module"', '<script src="shim.js"></script><script type="module"'),
+    html.replace('<script type="module"', '<script src="remote.js"></script><script type="module"'),
   );
-  if (name === "firefox") {
-    // Firefox's automation can't open extension pages, but the extension can.
-    const manifest: unknown = await Bun.file(`${copy}/manifest.json`).json();
-    const background = { scripts: ["opener.js"] };
-    await Bun.write(
-      `${copy}/manifest.json`,
-      JSON.stringify(Object.assign({}, manifest, { background })),
-    );
-    await Bun.write(
-      `${copy}/opener.js`,
-      `chrome.tabs.onUpdated.addListener((id, change) => {
-  if (change.url === "${OPENER}") chrome.tabs.update(id, { url: "/popup.html" });
+  const manifest: unknown = await Bun.file(`${copy}/manifest.json`).json();
+  const background =
+    name === "firefox" ? { scripts: ["opener.js"] } : { service_worker: "opener.js" };
+  await Bun.write(
+    `${copy}/manifest.json`,
+    JSON.stringify(Object.assign({}, manifest, { background })),
+  );
+  await Bun.write(
+    `${copy}/opener.js`,
+    `chrome.tabs.onUpdated.addListener((id, change) => {
+  if (change.url === "${OPENER}") chrome.tabs.update(id, { url: chrome.runtime.getURL("popup.html") });
 });`,
-    );
-  }
+  );
   return copy;
 }
 
@@ -85,79 +94,111 @@ async function chromeProfile(downloads: string): Promise<string> {
   return profile;
 }
 
-async function launch(name: Name, downloads: string): Promise<{ browser: Browser; popup: string }> {
-  const extension = await testCopy(name);
-  if (name === "chrome") {
-    const browser = await launchBrowser({
-      pipe: true,
-      enableExtensions: true,
-      userDataDir: await chromeProfile(downloads),
-      args: ["--lang=en-US", "--no-sandbox"],
-    });
-    const { id } = await browser.installExtension(extension);
-    return { browser, popup: `chrome-extension://${id}/popup.html` };
-  }
-  const browser = await launchBrowser({
-    browser: "firefox",
-    args: ["--remote-allow-system-access"],
-    extraPrefsFirefox: {
-      "browser.download.dir": downloads,
-      "browser.download.folderList": 2,
-      "intl.locale.requested": "en-US",
-    },
-  });
-  await browser.installExtension(extension);
-  return { browser, popup: OPENER };
+async function launch(name: Name, downloads: string): Promise<Browser> {
+  const browser =
+    name === "chrome"
+      ? await launchBrowser({
+          pipe: true,
+          enableExtensions: true,
+          userDataDir: await chromeProfile(downloads),
+          args: ["--lang=en-US", "--no-sandbox"],
+        })
+      : await launchBrowser({
+          browser: "firefox",
+          extraPrefsFirefox: {
+            "browser.download.dir": downloads,
+            "browser.download.folderList": 2,
+            // Copying needs a real click, and the test's clicks come from a script.
+            "dom.events.testing.asyncClipboard": true,
+            "intl.locale.requested": "en-US",
+          },
+        });
+  await browser.installExtension(await testCopy(name));
+  return browser;
 }
 
 async function answer(request: HTTPRequest, widgets: Widget[]): Promise<void> {
   const url = new URL(request.url());
+  if (url.protocol !== "https:") return request.continue();
   const widget = widgets[Number(/^app-(\d+)/.exec(url.hostname)?.[1])];
   const body = widget ? sandboxHtml(widget) : chatHtml(widgets);
-  await request.respond({ contentType: "text/html; charset=utf-8", body });
+  return request.respond({ contentType: "text/html; charset=utf-8", body });
 }
 
-async function newChatPage(browser: Browser, widgets: Widget[]): Promise<Page> {
+async function openPage(browser: Browser, url: string, widgets: Widget[]): Promise<Page> {
   const page = await browser.newPage();
   await page.setRequestInterception(true);
-  page.on("request", (request) => {
-    void (request.url().startsWith("https://") ? answer(request, widgets) : request.continue());
-  });
+  page.on("request", (request) => void answer(request, widgets));
+  await page.goto(url, { waitUntil: "load" });
   return page;
 }
 
-async function openChat(browser: Browser, widgets: Widget[]): Promise<Page> {
-  const page = await newChatPage(browser, widgets);
-  await page.goto(CHAT, { waitUntil: "load" });
-  return page;
+/** A chat with the popup open on it. */
+class Session {
+  readonly #chat: Page;
+  readonly #browser: Browser;
+  #popup: Page | undefined;
+
+  private constructor(browser: Browser, chat: Page) {
+    this.#browser = browser;
+    this.#chat = chat;
+  }
+
+  static async start(browser: Browser, widgets: Widget[]): Promise<Session> {
+    const session = new Session(browser, await openPage(browser, CHAT, widgets));
+    await session.reopen();
+    return session;
+  }
+
+  async reopen(): Promise<void> {
+    await this.#popup?.close();
+    await this.#chat.evaluate(() => delete document.documentElement.dataset["popup"]);
+    this.#popup = await openPage(this.#browser, OPENER, []);
+  }
+
+  async waitFor(what: string, ready: (shown: Shown) => boolean): Promise<void> {
+    const deadline = Date.now() + 8000;
+    let last = "null";
+    while (Date.now() < deadline) {
+      // eslint-disable-next-line no-await-in-loop -- it asks again until the popup is ready
+      last = await this.#chat.evaluate(() => document.documentElement.dataset["popup"] ?? "null");
+      const shown: unknown = JSON.parse(last);
+      if (isShown(shown) && ready(shown)) {
+        check(true, what);
+        return;
+      }
+      // eslint-disable-next-line no-await-in-loop -- same
+      await Bun.sleep(50);
+    }
+    throw new Error(`Failed: ${what}. The popup shows ${last}`);
+  }
+
+  async click(selector: string): Promise<void> {
+    await this.#chat.evaluate((order) => {
+      document.documentElement.dataset["order"] = order;
+    }, selector);
+  }
+
+  async shoot(name: string): Promise<void> {
+    const path = `${SHOTS}/${name}.png` as const;
+    try {
+      await this.#popup?.bringToFront();
+      await this.#popup?.screenshot({
+        path,
+        clip: { x: 0, y: 0, width: 340, height: 330, scale: 2 },
+      });
+    } catch (error) {
+      console.log(`  --  no screenshot of ${name}: ${String(error).slice(0, 120)}`);
+    }
+  }
+
+  async end(): Promise<void> {
+    await this.#popup?.close();
+    await this.#chat.close();
+  }
 }
 
-const textOf = (page: Page, id: string): Promise<string> =>
-  page.$eval(`#${id}`, (element) => element.textContent.trim());
-
-async function waitForText(page: Page, id: string, text: string): Promise<void> {
-  await page.waitForFunction(
-    (target: string, value: string) =>
-      document.getElementById(target)?.textContent.trim() === value,
-    { timeout: 8000 },
-    id,
-    text,
-  );
-}
-
-async function shoot(page: Page, name: string): Promise<void> {
-  await page.screenshot({ path: `${SHOTS}/${name}.png` });
-}
-
-async function openPopup(browser: Browser, url: string): Promise<Page> {
-  const page = url === OPENER ? await newChatPage(browser, []) : await browser.newPage();
-  await page.setViewport({ width: 320, height: 330, deviceScaleFactor: 2 });
-  await page.goto(url);
-  await page.waitForFunction(() => location.pathname === "/popup.html", { timeout: 8000 });
-  return page;
-}
-
-function expected(state: WidgetState, links: "inline" | "footnotes"): string {
+function expected(state: WidgetState): string {
   const { create_time: createdAt, content, metadata } = state.report_message;
   const frame = parseFrame({
     open: true,
@@ -168,91 +209,79 @@ function expected(state: WidgetState, links: "inline" | "footnotes"): string {
     unreadable: false,
   });
   if (frame.kind !== "report") throw new Error("The fixture has no report");
-  return toMarkdown(frame.report, { links, header: true }, CHAT).markdown;
+  return toMarkdown(frame.report, { links: "inline", header: true }, CHAT).markdown;
+}
+
+async function testOneReport(browser: Browser, name: Name, downloads: string): Promise<void> {
+  const session = await Session.start(browser, [{ displayMode: "inline", widgetState: LANES }]);
+  await session.waitFor(
+    "shows the report with its sources, words and lost links",
+    ({ title, meta, missing }) =>
+      title === "Bike lanes in mid-size cities" &&
+      meta.startsWith("Sources: 4 · Words: ") &&
+      missing === "Citations without a link: 1",
+  );
+  await session.shoot(`${name}-report`);
+
+  await session.click("#download");
+  await session.waitFor("says it saved the file", ({ status }) => status === "Saved");
+  const [file] = await readdir(downloads);
+  check(file === "Bike lanes in mid-size cities.md", `names the file after the report: ${file}`);
+  const saved = await Bun.file(join(downloads, file ?? "")).text();
+  check(saved === expected(LANES), "saves the whole report");
+  await session.shoot(`${name}-saved`);
+
+  await session.click("input[value=footnotes]");
+  await session.waitFor(
+    "switches to footnotes and clears the status",
+    ({ footnotes, status }) => footnotes && status === "",
+  );
+  await session.click("#copy");
+  await session.waitFor("says it copied the report", ({ status }) => status === "Copied");
+
+  await session.reopen();
+  await session.waitFor(
+    "remembers the options",
+    ({ title, footnotes }) => title !== "" && footnotes,
+  );
+  await session.end();
+}
+
+async function testTwoReports(browser: Browser, name: Name): Promise<void> {
+  const session = await Session.start(browser, [
+    { displayMode: "inline", widgetState: LANES },
+    { displayMode: "fullscreen", widgetState: BUSES },
+  ]);
+  await session.waitFor(
+    "lists both reports, the open one first",
+    ({ reports }) => reports.length === 2 && reports[0]?.startsWith("Night buses") === true,
+  );
+  await session.shoot(`${name}-two-reports`);
+  await session.end();
+}
+
+async function testNotice(
+  browser: Browser,
+  name: Name,
+  widgets: Widget[],
+  text: string,
+): Promise<void> {
+  const session = await Session.start(browser, widgets);
+  await session.waitFor(`says "${text}"`, (shown) => shown["notice-title"] === text);
+  await session.shoot(`${name}-${widgets.length > 0 ? "running" : "none"}`);
+  await session.end();
 }
 
 async function run(name: Name): Promise<void> {
   const downloads = await mkdtemp(join(tmpdir(), "citedown-files-"));
-  const { browser, popup: url } = await launch(name, downloads);
+  const browser = await launch(name, downloads);
   try {
     console.log(`${name} ${await browser.version()}`);
-
-    const one = await openChat(browser, [{ displayMode: "inline", widgetState: LANES }]);
-    let popup = await openPopup(browser, url);
-    await waitForText(popup, "title", "Bike lanes in mid-size cities");
-    check(
-      (await textOf(popup, "meta")).startsWith("Sources: 4 · Words: "),
-      "counts sources and words",
-    );
-    check(
-      (await textOf(popup, "missing")) === "Citations without a link: 1",
-      "warns about lost links",
-    );
-    await shoot(popup, `${name}-report`);
-
-    await popup.click("#download");
-    await waitForText(popup, "status", "Saved");
-    const [file] = await readdir(downloads);
-    check(file === "Bike lanes in mid-size cities.md", `names the file after the report: ${file}`);
-    const saved = await Bun.file(join(downloads, file ?? "")).text();
-    check(saved === expected(LANES, "inline"), "saves the whole report");
-    await shoot(popup, `${name}-saved`);
-
-    await popup.click("input[value=footnotes] + span");
-    check((await textOf(popup, "status")) === "", "clears the status when an option changes");
-    await popup.click("#copy");
-    await waitForText(popup, "status", "Copied");
-    check(true, "copies the report");
-    await popup.close();
-
-    popup = await openPopup(browser, url);
-    await waitForText(popup, "title", "Bike lanes in mid-size cities");
-    const remembered = await popup.$eval("input[value=footnotes]", (input) => input.checked);
-    check(remembered, "remembers the options");
-    await popup.close();
-    await one.close();
-
-    const two = await openChat(browser, [
-      { displayMode: "inline", widgetState: LANES },
-      { displayMode: "fullscreen", widgetState: BUSES },
-    ]);
-    popup = await openPopup(browser, url);
-    await popup.waitForSelector("#picker:not([hidden])");
-    const titles = await popup.$$eval("#picker option", (options) =>
-      options.map((o) => o.textContent),
-    );
-    check(titles[0]?.startsWith("Night buses") === true, "puts the open report first");
-    check(titles.length === 2, "lists every report in the chat");
-    await shoot(popup, `${name}-two-reports`);
-    await popup
-      .emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }])
-      .catch(() => {
-        console.log("  --  no dark mode screenshot: this browser can't switch it");
-      });
-    await shoot(popup, `${name}-dark`);
-    await popup.close();
-    await two.close();
-
-    for (const [label, widgets, notice] of [
-      [
-        "running",
-        [{ displayMode: "inline", widgetState: RUNNING }],
-        "This report isn't finished yet",
-      ],
-      ["none", [], "No report here"],
-    ] satisfies [string, Widget[], string][]) {
-      // eslint-disable-next-line no-await-in-loop -- both use the same browser window
-      const chat = await openChat(browser, widgets);
-      // eslint-disable-next-line no-await-in-loop -- same
-      popup = await openPopup(browser, url);
-      // eslint-disable-next-line no-await-in-loop -- same
-      await waitForText(popup, "notice-title", notice);
-      check(true, `says "${notice}"`);
-      // eslint-disable-next-line no-await-in-loop -- same
-      await shoot(popup, `${name}-${label}`);
-      // eslint-disable-next-line no-await-in-loop -- same
-      await Promise.all([popup.close(), chat.close()]);
-    }
+    await testOneReport(browser, name, downloads);
+    await testTwoReports(browser, name);
+    const running = [{ displayMode: "inline", widgetState: RUNNING }];
+    await testNotice(browser, name, running, "This report isn't finished yet");
+    await testNotice(browser, name, [], "No report here");
   } finally {
     await browser.close();
   }

@@ -8,6 +8,9 @@ sortImports = true
 [lint]
 typeAware = true
 
+[lint.globals]
+chrome = "readonly"
+
 [lint.categories]
 correctness = "error"
 suspicious = "error"
