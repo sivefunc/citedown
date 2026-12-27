@@ -3,3 +3,4 @@ dist/
 shots/
 .playwright-mcp/
 .DS_Store
+.cloudflare/

@@ -1,8 +1,8 @@
-<img src="icons/128.png" alt="" width="72" />
+[![Citedown。留住来源。将 ChatGPT 的 Deep Research 报告保存为 Markdown，每条引用都有链接。](docs/banner.png)](https://citedown.joan.engineer/zh-CN/)
 
 # Citedown
 
-[English](README.md) · [Español](README.es.md) · 中文
+[网站](https://citedown.joan.engineer/zh-CN/) · [English](README.md) · [Español](README.es.md) · 中文
 
 将 ChatGPT 的 Deep Research 报告保存为 Markdown，每条引用都链接到来源。支持 Chrome 和 Firefox。
 
@@ -13,6 +13,12 @@
 - **干净的 Markdown。** 表格、代码和公式可在 Obsidian、GitHub、Typora 及大多数编辑器中使用。
 - **保护隐私。** 任何内容都不会离开你的浏览器，它只能访问 ChatGPT。
 - **51 种语言。** 自动使用浏览器的语言。
+
+## 为什么需要它
+
+ChatGPT 可以把报告导出为 Markdown，但会丢掉链接。一份报告由两部分组成：正文，其中每条引用只是一个代码，例如 `citeturn1search0`；以及单独的列表，说明每个代码代表什么。“导出到 Markdown”和“复制内容”只保存正文。在一份真实的报告中，这意味着留下 71 个代码，而 112 个链接一个都没有。
+
+Citedown 把列表放回去。[看看它如何工作](https://citedown.joan.engineer/zh-CN/)，页面中就有真正的弹窗。
 
 ## 使用方法
 

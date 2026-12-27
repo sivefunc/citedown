@@ -18,5 +18,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "test", "scripts", "locales"]
+  "include": ["src", "test", "scripts", "locales", "site", "docs"]
 }

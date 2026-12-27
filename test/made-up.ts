@@ -103,7 +103,7 @@ class Draft {
   }
 }
 
-function report(write: (draft: Draft) => string): WidgetState {
+export function report(write: (draft: Draft) => string): WidgetState {
   const draft = new Draft();
   return widgetState(write(draft), draft.references);
 }

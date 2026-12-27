@@ -1,8 +1,8 @@
-<img src="icons/128.png" alt="" width="72" />
+[![Citedown. Keep the sources. ChatGPT's Deep Research reports to Markdown, with every citation linked.](docs/banner.png)](https://citedown.joan.engineer)
 
 # Citedown
 
-English · [Español](README.es.md) · [中文](README.zh-CN.md)
+[Website](https://citedown.joan.engineer) · English · [Español](README.es.md) · [中文](README.zh-CN.md)
 
 Save ChatGPT's Deep Research reports as Markdown, with every citation linked to its source. For Chrome and Firefox.
 
@@ -13,6 +13,12 @@ Save ChatGPT's Deep Research reports as Markdown, with every citation linked to 
 - **Clean Markdown.** Tables, code and formulas work in Obsidian, GitHub, Typora and most editors.
 - **Private.** Nothing leaves your browser. It only has access to ChatGPT.
 - **51 languages.** It follows your browser's language.
+
+## Why
+
+ChatGPT can export a report to Markdown, but it leaves the links behind. A report comes in two parts: the text, where each citation is only a code such as `citeturn1search0`, and a separate list of what each code stands for. "Export to Markdown" and "Copy contents" save only the text. In one real report, that's 71 codes and none of its 112 links.
+
+Citedown puts the list back. [See it work](https://citedown.joan.engineer), with the real popup in the page.
 
 ## Use it
 
@@ -48,6 +54,7 @@ bun run verify   # types, lint and format
 bun run fix      # fix lint and format
 bun run test     # unit tests
 bun run e2e      # the built extension in real Chrome and Firefox
+bun run site     # the website, in dist/site
 ```
 
 Two sets of reports are used to test it, and neither has anything private in it:
@@ -66,6 +73,7 @@ For `e2e`, get the browsers first with `bunx puppeteer browsers install chrome` 
 | `src/markdown.ts` | Writes the Markdown                                            |
 | `test/expected/`  | What each made-up report should turn into                      |
 | `src/popup/`      | The popup                                                      |
+| `site/`           | [citedown.joan.engineer](https://citedown.joan.engineer)       |
 | `locales/`        | One file per language. Corrections are welcome, no code needed |
 
 ChatGPT doesn't document the data Citedown reads, so it can change without notice. If it does, the popup says it can't read the report.

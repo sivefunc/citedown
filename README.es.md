@@ -1,8 +1,8 @@
-<img src="icons/128.png" alt="" width="72" />
+[![Citedown. Conserva las fuentes. Informes de Deep Research de ChatGPT en Markdown, con cada cita enlazada.](docs/banner.png)](https://citedown.joan.engineer/es/)
 
 # Citedown
 
-[English](README.md) · Español · [中文](README.zh-CN.md)
+[Sitio web](https://citedown.joan.engineer/es/) · [English](README.md) · Español · [中文](README.zh-CN.md)
 
 Guarda los informes de Deep Research de ChatGPT en Markdown, con cada cita enlazada a su fuente. Para Chrome y Firefox.
 
@@ -13,6 +13,12 @@ Guarda los informes de Deep Research de ChatGPT en Markdown, con cada cita enlaz
 - **Markdown limpio.** Las tablas, el código y las fórmulas funcionan en Obsidian, GitHub, Typora y casi cualquier editor.
 - **Privado.** Nada sale de tu navegador. Solo tiene acceso a ChatGPT.
 - **51 idiomas.** Usa el idioma de tu navegador.
+
+## Por qué
+
+ChatGPT puede exportar un informe a Markdown, pero deja los enlaces atrás. Un informe viene en dos partes: el texto, donde cada cita es solo un código como `citeturn1search0`, y una lista aparte que dice a qué corresponde cada código. «Exportar a Markdown» y «Copiar contenido» guardan solo el texto. En un informe real, eso son 71 códigos y ninguno de sus 112 enlaces.
+
+Citedown recupera la lista. [Míralo funcionar](https://citedown.joan.engineer/es/), con la ventana real dentro de la página.
 
 ## Cómo se usa
 
