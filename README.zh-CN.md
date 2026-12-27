@@ -14,6 +14,13 @@
 ![Firefox 142 or newer](https://img.shields.io/badge/Firefox-142+-FF7139?logo=firefoxbrowser&logoColor=white)
 ![51 languages](https://img.shields.io/badge/languages-51-1d4fc4)
 [![MIT license](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+<br>
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Bun 1.5](https://img.shields.io/badge/Bun-1.5-000000?logo=bun&logoColor=white)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-1d4fc4)
+![Tested with Puppeteer](https://img.shields.io/badge/tests-Puppeteer-40B5A4?logo=puppeteer&logoColor=white)
+![Website on Cloudflare](https://img.shields.io/badge/website-Cloudflare-F38020?logo=cloudflare&logoColor=white)
+![No dependencies](https://img.shields.io/badge/dependencies-0-555)
 
 </div>
 
