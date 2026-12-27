@@ -6,6 +6,8 @@ English · [Español](README.es.md) · [中文](README.zh-CN.md)
 
 Save ChatGPT's Deep Research reports as Markdown, with every citation linked to its source. For Chrome and Firefox.
 
+![The popup next to the Markdown file it saves](store/screenshot-1.png)
+
 - **Instant.** It reads the report ChatGPT already loaded in the page, instead of opening citations one by one.
 - **Exact links.** Every citation keeps all its sources, as inline links or as footnotes. If a source is missing, it tells you instead of guessing.
 - **Clean Markdown.** Tables, code and formulas work in Obsidian, GitHub, Typora and most editors.
@@ -18,7 +20,7 @@ Save ChatGPT's Deep Research reports as Markdown, with every citation linked to 
 2. Click the Citedown icon.
 3. Click **Download** or **Copy**.
 
-If the chat has several reports, choose one from the list. The one open full screen comes first.
+If the chat has several reports, choose one from the list. The one open full screen comes first. If one is missing, scroll to it in the chat so ChatGPT loads it.
 
 | Option                        | What it does                                                         |
 | ----------------------------- | -------------------------------------------------------------------- |

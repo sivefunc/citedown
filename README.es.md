@@ -6,6 +6,8 @@
 
 Guarda los informes de Deep Research de ChatGPT en Markdown, con cada cita enlazada a su fuente. Para Chrome y Firefox.
 
+![La ventana de Citedown junto al archivo Markdown que guarda](store/screenshot-1.png)
+
 - **Al instante.** Lee el informe que ChatGPT ya cargó en la página, en vez de abrir las citas una por una.
 - **Enlaces exactos.** Cada cita conserva todas sus fuentes, como enlaces en el texto o como notas al pie. Si falta una fuente, te avisa en vez de adivinar.
 - **Markdown limpio.** Las tablas, el código y las fórmulas funcionan en Obsidian, GitHub, Typora y casi cualquier editor.
@@ -18,7 +20,7 @@ Guarda los informes de Deep Research de ChatGPT en Markdown, con cada cita enlaz
 2. Haz clic en el icono de Citedown.
 3. Haz clic en **Descargar** o **Copiar**.
 
-Si el chat tiene varios informes, elige uno de la lista. El que está abierto en pantalla completa sale primero.
+Si el chat tiene varios informes, elige uno de la lista. El que está abierto en pantalla completa sale primero. Si falta uno, desplázate hasta él en el chat para que ChatGPT lo cargue.
 
 | Opción                                | Qué hace                                                                   |
 | ------------------------------------- | -------------------------------------------------------------------------- |
