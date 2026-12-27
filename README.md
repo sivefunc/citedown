@@ -1,83 +1,110 @@
-[![Citedown. Keep the sources. ChatGPT's Deep Research reports to Markdown, with every citation linked.](docs/banner.png)](https://citedown.joan.engineer)
+<div align="center">
 
-# Citedown
+[![Citedown: ChatGPT's Deep Research reports, saved with their links. A page with broken links, one click, and the same page with its links.](docs/banner.png)](https://citedown.joan.engineer)
 
-[Website](https://citedown.joan.engineer) · English · [Español](README.es.md) · [中文](README.zh-CN.md)
+**Save ChatGPT's Deep Research reports as Markdown, with every citation linked to its source.**
 
-Save ChatGPT's Deep Research reports as Markdown, with every citation linked to its source. For Chrome and Firefox.
+[Website](https://citedown.joan.engineer) · [Install](#install) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-![The popup next to the Markdown file it saves](store/screenshot-1.png)
+English · [Español](README.es.md) · [中文](README.zh-CN.md)
 
-- **Instant.** It reads the report ChatGPT already loaded in the page, instead of opening citations one by one.
-- **Exact links.** Every citation keeps all its sources, as inline links or as footnotes. If a source is missing, it tells you instead of guessing.
-- **Clean Markdown.** Tables, code and formulas work in Obsidian, GitHub, Typora and most editors.
-- **Private.** Nothing leaves your browser. It only has access to ChatGPT.
-- **51 languages.** It follows your browser's language.
+[![CI](https://github.com/sivefunc/citedown/actions/workflows/ci.yml/badge.svg)](https://github.com/sivefunc/citedown/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sivefunc/citedown?color=1d4fc4)](https://github.com/sivefunc/citedown/releases/latest)
+![Chrome 123 or newer](https://img.shields.io/badge/Chrome-123+-4285F4?logo=googlechrome&logoColor=white)
+![Firefox 142 or newer](https://img.shields.io/badge/Firefox-142+-FF7139?logo=firefoxbrowser&logoColor=white)
+![51 languages](https://img.shields.io/badge/languages-51-1d4fc4)
+[![MIT license](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 
-## Why
+</div>
 
-ChatGPT can export a report to Markdown, but it leaves the links behind. A report comes in two parts: the text, where each citation is only a code such as `citeturn1search0`, and a separate list of what each code stands for. "Export to Markdown" and "Copy contents" save only the text. In one real report, that's 71 codes and none of its 112 links.
+## What it does
 
-Citedown puts the list back. [See it work](https://citedown.joan.engineer), with the real popup in the page.
+ChatGPT can export a report to Markdown, but it leaves the links behind. Where each citation goes, the file has a code that means nothing outside ChatGPT. Citedown writes the link instead.
+
+|                             | In the file                                                                         |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| ChatGPT's export            | `Trips went up in every city. citeturn1search0turn1search4`                         |
+| Citedown, links in the text | `Trips went up in every city. ([1](https://example.com), [2](https://example.org))` |
+| Citedown, footnotes         | `Trips went up in every city.[^1][^2]`, with the list of sources at the end         |
+
+In one real report, ChatGPT's export keeps 71 codes and none of the 112 links. Citedown keeps all 112. The [website](https://citedown.joan.engineer) shows why it happens, with its sources and the real popup to try.
+
+![Citedown's popup next to the Markdown file it saves](store/screenshot-1.png)
+
+It also:
+
+- fixes formulas, so they show up in Obsidian, GitHub and most editors
+- cites the files you uploaded by their name
+- works on reports someone shared with you
+- tells you when ChatGPT gives no source for a citation, instead of guessing
+
+## Where it's available
+
+| Browser                     | Status                            | Needs                 |
+| --------------------------- | --------------------------------- | --------------------- |
+| Chrome                      | In review at the Chrome Web Store | 123 or newer          |
+| Edge, Brave, Opera, Vivaldi | Same as Chrome                    | Chromium 123 or newer |
+| Firefox                     | In review at Firefox Add-ons      | 142 or newer          |
+| Zen                         | Same as Firefox                   | Firefox 142 or newer  |
+| Safari                      | Not available                     |                       |
+
+## Install
+
+Until the stores approve it, you can install it by hand.
+
+**Chrome and other Chromium browsers**
+
+1. Download [citedown-chrome-1.0.0.zip](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-chrome-1.0.0.zip) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and pick the folder.
+
+**Firefox and Zen**
+
+1. Download [citedown-firefox-1.0.0.zip](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip). Don't unzip it.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Choose **Load Temporary Add-on** and pick the zip. Firefox removes it when you close the browser.
 
 ## Use it
 
-1. Open a ChatGPT chat that has a finished Deep Research report, or a shared report.
+1. Open a ChatGPT chat with a finished Deep Research report, or a shared report.
 2. Click the Citedown icon.
 3. Click **Download** or **Copy**.
 
 If the chat has several reports, choose one from the list. The one open full screen comes first. If one is missing, scroll to it in the chat so ChatGPT loads it.
 
-| Option                        | What it does                                                         |
-| ----------------------------- | -------------------------------------------------------------------- |
-| Links: Inline                 | `Trips went up ([1](https://example.com), [2](https://example.org))` |
-| Links: Footnotes              | `Trips went up[^1][^2]`, with the list of sources at the end         |
-| Add title, date and chat link | Starts the file with YAML front matter                               |
+| Option                        | What it changes                                             |
+| ----------------------------- | ----------------------------------------------------------- |
+| Links                         | Inline, inside the text, or as footnotes at the end         |
+| Add title, date and chat link | Starts the file with that information, as YAML front matter |
 
-## Install it
+Citedown follows your browser's language and remembers your options.
 
-Until it's in the stores, download the zip for your browser from the latest [CI run](https://github.com/sivefunc/citedown/actions/workflows/ci.yml), or [build it](#develop).
+## What it's made with
 
-- **Chrome, Edge, Brave:** unzip it, open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**.
-- **Firefox, Zen:** open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick the zip. It stays until you close the browser.
+The extension has no dependencies: what you install is only the code in this repository.
 
-It needs Chrome 123 or Firefox 142, or newer.
+|                                      |                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| Language                             | [TypeScript](https://www.typescriptlang.org), in strict mode        |
+| Extension                            | Manifest V3, one codebase for Chrome and Firefox                    |
+| Build, tests, types, lint and format | [Bun](https://bun.com) 1.5                                          |
+| Tests in real browsers               | [Puppeteer](https://pptr.dev), with Chrome and Firefox              |
+| Website                              | Plain HTML and CSS, on [Cloudflare](https://workers.cloudflare.com) |
 
-## Develop
+It's tested with made-up reports and with disguised copies of 37 real ones. [Contributing](CONTRIBUTING.md) explains how, and how to fix a translation without writing code.
 
-You need [Bun](https://bun.com) 1.5.0. It does everything: types, lint, format, tests and builds.
+## Privacy
 
-```sh
-bun install
-bun run build    # dist/chrome, dist/firefox and a zip of each
-bun run verify   # types, lint and format
-bun run fix      # fix lint and format
-bun run test     # unit tests
-bun run e2e      # the built extension in real Chrome and Firefox
-bun run site     # the website, in dist/site
-```
-
-Two sets of reports are used to test it, and neither has anything private in it:
-
-- **Made-up ones**, in `test/made-up.ts`, for one thing at a time. `test/expected/` has the file each should turn into. After changing the output on purpose, run `UPDATE=1 bun run test` and read what changed there.
-- **Real ones**, in `test/real/`: 37 public reports in 10 languages, picked because each has something the others don't. `list.json` says what. The copies are disguised: same structure, but every word, number and address is random. `bun run live` checks the originals, once a week too.
-
-To add a real one, put its public link in `list.json` and run `bun run collect`. Never commit a report as it is: a test fails if a real site, email or chat gets in. If one of these reports is yours and you want it out, [open an issue](https://github.com/sivefunc/citedown/issues).
-
-For `e2e`, get the browsers first with `bunx puppeteer browsers install chrome` and `firefox`.
-
-| Where             | What                                                           |
-| ----------------- | -------------------------------------------------------------- |
-| `src/reader.ts`   | Runs in the page and picks up the report's data                |
-| `src/report.ts`   | Checks that data and turns it into a report                    |
-| `src/markdown.ts` | Writes the Markdown                                            |
-| `test/expected/`  | What each made-up report should turn into                      |
-| `src/popup/`      | The popup                                                      |
-| `site/`           | [citedown.joan.engineer](https://citedown.joan.engineer)       |
-| `locales/`        | One file per language. Corrections are welcome, no code needed |
-
-ChatGPT doesn't document the data Citedown reads, so it can change without notice. If it does, the popup says it can't read the report.
+Nothing leaves your browser. Citedown has no server, no analytics and no ads. It only has access to ChatGPT, and it only reads a report when you click its icon. The [privacy policy](PRIVACY.md) says why it needs each permission.
 
 ## License
 
-[MIT](LICENSE). Citedown is an independent project. It is not affiliated with, endorsed by or sponsored by OpenAI. [Privacy policy](PRIVACY.md).
+Citedown is free software under the [MIT license](LICENSE). You can use it, change it and share it, also at work, as long as you keep the copyright notice.
+
+The website's fonts, STIX Two Text, Instrument Sans and IBM Plex Mono, have their own [Open Font License](site/static/fonts/OFL.txt). The banner's drawing was made with Codex.
+
+## Who makes it
+
+[Joan García](https://joan.engineer), as an independent project. Citedown is not affiliated with, endorsed by or sponsored by OpenAI. ChatGPT and Deep Research are named here only to say what it works with.
+
+Found a problem? [Open an issue](https://github.com/sivefunc/citedown/issues) with the browser you use and what you expected. Please don't paste private reports.

@@ -1,19 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <!-- For link previews. The same drawing, under the text, because this one is taller. -->
   <defs>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="across">
       <stop offset="0" stop-color="#000" />
-      <stop offset="0.14" stop-color="#fff" />
-      <stop offset="0.86" stop-color="#fff" />
+      <stop offset="0.03" stop-color="#fff" />
+      <stop offset="0.97" stop-color="#fff" />
       <stop offset="1" stop-color="#000" />
     </linearGradient>
-    <mask id="edges"><rect x="0" y="53" width="1280" height="534" fill="url(#fade)" /></mask>
+    <mask id="drawing"><rect x="24" y="214" width="1232" height="412" fill="url(#across)" /></mask>
   </defs>
-  <rect width="1280" height="640" fill="#030d24" />
-  <g mask="url(#edges)"><image href="art.jpg" x="-312" y="53" width="1602" height="534" /></g>
-  <g font-family="Figtree">
-    <text x="64" y="308" font-weight="700" font-size="80" letter-spacing="-2.5" fill="#fff">Citedown</text>
-    <text x="68" y="366" font-weight="600" font-size="32" fill="#7aa7f7">Keep the sources.</text>
-    <text x="68" y="412" font-weight="500" font-size="23" fill="#a9b7d3">Deep Research to Markdown,</text>
-    <text x="68" y="443" font-weight="500" font-size="23" fill="#a9b7d3">with every link</text>
-  </g>
+  <rect width="1280" height="640" fill="#1a5ac6" />
+  <g mask="url(#drawing)"><image href="art.jpg" x="-696" y="95" width="1976" height="659" /></g>
+  <text x="72" y="142" font-family="STIX Two Text" font-weight="600" font-size="104" letter-spacing="-3.6" fill="#fff">Citedown</text>
+  <text x="77" y="196" font-family="Instrument Sans" font-weight="500" font-size="31" letter-spacing="-0.3" fill="#dbe6ff">ChatGPT's Deep Research reports, saved with their links.</text>
 </svg>

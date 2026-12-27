@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    {{>head}}
+  </head>
+  <body>
+    {{>header}}
+    <main class="wrap article">
+      <div class="text">
+        <h1>{{codeH1}}</h1>
+        <p class="lead">{{codeLead}}</p>
+        <p>{{code1}}</p>
+
+        <h2>{{codePartsTitle}}</h2>
+        <table class="parts">
+          <tbody>
+            <tr>
+              <th scope="row"><code>cite</code></th>
+              <td>{{codePart1}}</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>turn0</code></th>
+              <td>{{codePart2}}</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>search</code></th>
+              <td>{{codePart3}}</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>0</code></th>
+              <td>{{codePart4}}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>{{codeOthers}}</p>
+
+        <h2>{{codeBackTitle}}</h2>
+        <p>{{codeBack}}</p>
+
+        <h2>{{codeCleanTitle}}</h2>
+        <p>{{codeClean}}</p>
+        <div class="cleaner">
+          <label for="codes-in">{{codeInput}}</label>
+          <textarea id="codes-in" rows="6" spellcheck="false">{{codeExample}}</textarea>
+          <label for="codes-out">{{codeOutput}}</label>
+          <textarea id="codes-out" rows="6" readonly>{{codeCleaned}}</textarea>
+          <p>
+            <button class="button" type="button" id="codes-copy" data-done="{{copied}}">
+              {{copy}}
+            </button>
+            <output id="codes-count" for="codes-in" data-text="{{codeCount}}"
+              >{{codeCounted}}</output
+            >
+          </p>
+        </div>
+      </div>
+    </main>
+    {{>footer}}
+  </body>
+</html>

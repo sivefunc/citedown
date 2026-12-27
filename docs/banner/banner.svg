@@ -1,14 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600">
   <!--
     art.jpg was made with Codex image generation, with no text, because generated letters often come
-    out wrong. The text is here, in Figtree (SIL Open Font License, github.com/erikdkennedy/figtree).
-    `bun run banner` draws ../banner.png and the website's pictures.
+    out wrong. The text is here, in the website's fonts. `bun run banner` draws ../banner.png.
   -->
   <image href="art.jpg" width="1800" height="600" />
-  <g font-family="Figtree">
-    <text x="112" y="286" font-weight="700" font-size="128" letter-spacing="-4" fill="#fff">Citedown</text>
-    <text x="118" y="364" font-weight="600" font-size="42" fill="#7aa7f7">Keep the sources.</text>
-    <text x="118" y="420" font-weight="500" font-size="28" fill="#a9b7d3">ChatGPT's Deep Research reports to Markdown,</text>
-    <text x="118" y="458" font-weight="500" font-size="28" fill="#a9b7d3">with every citation linked.</text>
+  <text x="86" y="286" font-family="STIX Two Text" font-weight="600" font-size="124" letter-spacing="-4.3" fill="#fff">Citedown</text>
+  <g font-family="Instrument Sans" font-weight="500" font-size="31" letter-spacing="-0.3" fill="#dbe6ff">
+    <text x="92" y="350">ChatGPT's Deep Research reports,</text>
+    <text x="92" y="392">saved with their links.</text>
   </g>
 </svg>

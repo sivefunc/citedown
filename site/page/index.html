@@ -1,64 +1,30 @@
 <!doctype html>
 <html lang="{{lang}}">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{title}}</title>
-    <meta name="description" content="{{description}}" />
-    <link rel="canonical" href="{{url}}" />
-    {{alternates}}
-    <meta property="og:site_name" content="Citedown" />
-    <meta property="og:title" content="{{title}}" />
-    <meta property="og:description" content="{{description}}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="{{url}}" />
-    <meta property="og:image" content="{{site}}social.png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="{{bannerAlt}}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css" />
-    <script type="application/ld+json">
-      {{about}}
-    </script>
-    <script src="/page.js" type="module"></script>
+    {{>head}}
   </head>
   <body>
-    <header class="wrap top">
-      <a class="name" href="{{home}}"
-        ><img src="/icon.svg" alt="" width="26" height="26" />Citedown</a
-      >
-      <nav>
-        <a href="#why">{{navWhy}}</a>
-        <a href="#how">{{navHow}}</a>
-        <a href="#get">{{navGet}}</a>
-        <a href="{{repo}}">GitHub</a>
-        <span class="languages">{{languages}}</span>
-      </nav>
-    </header>
-
+    {{>header}}
     <main>
-      <section class="wrap hero">
-        <div class="head">
-          <h1>{{h1}}</h1>
-          <div>
-            <p class="lead">{{lead}}</p>
-            <p class="act"><a class="button" href="#get">{{navGet}}</a><span>{{free}}</span></p>
-          </div>
+      <section class="wrap head">
+        <h1>{{h1}}</h1>
+        <div>
+          <p class="lead">{{lead}}</p>
+          <p class="act">
+            <a class="button" href="#install">{{navGet}}</a><span class="fine">{{free}}</span>
+          </p>
         </div>
+      </section>
 
-        <h2 class="unseen">{{demoTitle}}</h2>
-        <div class="demo" data-locale="{{locale}}">
-          <figure class="pane before">
-            <figcaption><b>{{demoBefore}}</b><code>deep-research-report.md</code></figcaption>
-            <pre tabindex="0" id="before">{{before}}</pre>
+      <section class="wrap" aria-labelledby="demo-title">
+        <h2 class="unseen" id="demo-title">{{demoTitle}}</h2>
+        <div class="pipeline" data-locale="{{locale}}">
+          <figure class="before">
+            <figcaption>{{step1}}</figcaption>
+            <div class="sheet" id="before">{{before}}</div>
           </figure>
           <div class="popup">
-            <p>{{demoPopup}}</p>
+            <p>{{step2}}</p>
             <div id="popup"></div>
             <label
               >{{demoLanguage}}
@@ -67,55 +33,64 @@
               </select></label
             >
           </div>
-          <figure class="pane after">
-            <figcaption><b>{{demoAfter}}</b><code>{{file}}</code></figcaption>
-            <pre tabindex="0" id="after">{{after}}</pre>
+          <figure class="after">
+            <figcaption>{{step3}}</figcaption>
+            <div class="sheet" id="after">{{after}}</div>
           </figure>
         </div>
-        <p class="note">{{demoNote}}</p>
-      </section>
-
-      <section class="wrap part" id="why">
-        <h2>{{whyTitle}}</h2>
-        <div class="two">
-          <div>
-            <p>{{why1}}</p>
-            <p>{{why2}}</p>
+        <div class="under">
+          <div class="switch" role="group" aria-label="{{demoTitle}}">
+            <button type="button" data-view="file" aria-pressed="true">{{viewFile}}</button>
+            <button type="button" data-view="notes" aria-pressed="false">{{viewNotes}}</button>
           </div>
-          <div>
-            <table class="counts">
-              <caption>
-                {{tableCaption}}
-              </caption>
-              <thead>
-                <tr>
-                  <td></td>
-                  <th scope="col">ChatGPT</th>
-                  <th scope="col">Citedown</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">{{tableLinks}}</th>
-                  <td class="bad">0</td>
-                  <td class="good">112</td>
-                </tr>
-                <tr>
-                  <th scope="row">{{tableCodes}}</th>
-                  <td class="bad">71</td>
-                  <td class="good">0</td>
-                </tr>
-              </tbody>
-            </table>
-            <pre class="proof">new Blob([e], { type: "text/markdown;charset=utf-8" })</pre>
-            <p class="small">{{proof}}</p>
-          </div>
+          <p class="fine">{{demoPopup}}</p>
         </div>
       </section>
 
-      <section class="wrap part" id="how">
-        <h2>{{howTitle}}</h2>
-        <p class="lead">{{how}}</p>
+      <section class="wrap essay" id="why">
+        <div class="text">
+          <h2>{{whyTitle}}</h2>
+          <p>{{why1}}</p>
+          <p>{{why2}}</p>
+          <p>{{why3}}</p>
+          <table class="counts">
+            <caption>
+              {{tableCaption}}
+            </caption>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">ChatGPT</th>
+                <th scope="col">Citedown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{{tableLinks}}</th>
+                <td class="bad">0</td>
+                <td class="good">112</td>
+              </tr>
+              <tr>
+                <th scope="row">{{tableCodes}}</th>
+                <td class="bad">71</td>
+                <td class="good">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="margin">
+          <h3>{{sources}}</h3>
+          <ol>
+            {{sourceList}}
+          </ol>
+        </aside>
+      </section>
+
+      <section class="wrap" id="how">
+        <div class="text">
+          <h2>{{howTitle}}</h2>
+          <p>{{how}}</p>
+        </div>
         <table class="join">
           <thead>
             <tr>
@@ -130,38 +105,40 @@
         </table>
       </section>
 
-      <section class="wrap part">
-        <h2>{{restTitle}}</h2>
+      <section class="wrap">
+        <div class="text">
+          <h2>{{restTitle}}</h2>
+          <p>{{restMissing}}</p>
+        </div>
         <dl class="rest">{{rest}}</dl>
-        <p class="lead">{{restMissing}}</p>
       </section>
 
-      <section class="part get" id="get">
-        <img
-          src="/banner.webp"
-          alt="{{bannerAlt}}"
-          width="1800"
-          height="600"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="wrap">
-          <h2>{{getTitle}}</h2>
-          <ul class="stores">
-            {{stores}}
-          </ul>
-          <p><a href="{{byHand}}">{{getHand}}</a></p>
+      <section class="wrap" id="install">
+        <div class="text"><h2>{{getTitle}}</h2></div>
+        <table class="browsers">
+          <thead>
+            <tr>
+              <th scope="col">{{getBrowser}}</th>
+              <th scope="col">{{getStatus}}</th>
+              <th scope="col">{{getNeeds}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{browsers}}
+          </tbody>
+        </table>
+        <p class="by-hand">
+          <a class="button" href="{{byHand}}">{{getHand}}</a><span>{{getHandNote}}</span>
+        </p>
+      </section>
+
+      <section class="wrap" id="questions">
+        <div class="text">
+          <h2>{{questionsTitle}}</h2>
+          {{questions}}
         </div>
       </section>
     </main>
-
-    <footer class="wrap">
-      <p>{{private}}</p>
-      <p>
-        <a href="{{repo}}/blob/main/PRIVACY.md">{{privacy}}</a>
-        <a href="{{repo}}">{{source}}</a>
-      </p>
-      <p class="small">{{independent}} {{madeBy}}</p>
-    </footer>
+    {{>footer}}
   </body>
 </html>
