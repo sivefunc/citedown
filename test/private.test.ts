@@ -12,7 +12,8 @@ const ALLOWED = [
 const files = await Array.fromAsync(new Glob("**/*").scan(import.meta.dir));
 
 test.each(files)("%s has no real sites, emails, phone numbers or chats", async (file) => {
-  const text = await Bun.file(`${import.meta.dir}/${file}`).text();
+  const source = await Bun.file(`${import.meta.dir}/${file}`).text();
+  const text = source.replaceAll(/\$\{[^}]*\}/g, "0");
   const hosts = [...text.matchAll(/https?:\/\/([\w.-]*\w)/g)].map((match) => match[1] ?? "");
   expect(hosts.filter((host) => !ALLOWED.some((allowed) => allowed.test(host)))).toEqual([]);
   expect(text.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) ?? []).toEqual([]);

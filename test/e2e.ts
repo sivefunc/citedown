@@ -124,11 +124,10 @@ async function answer(request: HTTPRequest, widgets: Widget[]): Promise<void> {
   return request.respond({ contentType: "text/html; charset=utf-8", body });
 }
 
-async function openPage(browser: Browser, url: string, widgets: Widget[]): Promise<Page> {
+async function newPage(browser: Browser, widgets: Widget[]): Promise<Page> {
   const page = await browser.newPage();
   await page.setRequestInterception(true);
   page.on("request", (request) => void answer(request, widgets));
-  await page.goto(url, { waitUntil: "load" });
   return page;
 }
 
@@ -144,7 +143,9 @@ class Session {
   }
 
   static async start(browser: Browser, widgets: Widget[]): Promise<Session> {
-    const session = new Session(browser, await openPage(browser, CHAT, widgets));
+    const chat = await newPage(browser, widgets);
+    await chat.goto(CHAT, { waitUntil: "load" });
+    const session = new Session(browser, chat);
     await session.reopen();
     return session;
   }
@@ -152,7 +153,9 @@ class Session {
   async reopen(): Promise<void> {
     await this.#popup?.close();
     await this.#chat.evaluate(() => delete document.documentElement.dataset["popup"]);
-    this.#popup = await openPage(this.#browser, OPENER, []);
+    this.#popup = await newPage(this.#browser, []);
+    // Not awaited: the popup replaces this page, sometimes before it finishes loading.
+    this.#popup.goto(OPENER).catch(() => null);
   }
 
   async waitFor(what: string, ready: (shown: Shown) => boolean): Promise<void> {
