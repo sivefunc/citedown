@@ -2,7 +2,7 @@
   "description": "将 Deep Research 报告保存为 Markdown，每条引用都链接到来源。",
   "reading": "正在读取报告…",
   "sources": "来源：$1",
-  "words": "字词：$1",
+  "words": "词数：$1",
   "missing": "没有链接的引用：$1",
   "download": "下载",
   "copy": "复制",

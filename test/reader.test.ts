@@ -1,8 +1,16 @@
 import { describe, expect, test } from "bun:test";
 import { runInNewContext } from "node:vm";
 
-import { type RawFrame, readFrame } from "../src/reader.ts";
-import { LANES, RUNNING, widgetState } from "./made-up.ts";
+import { type RawFrame, readFrame, readShared } from "../src/reader.ts";
+import {
+  BUSES,
+  FERRIES,
+  LANES,
+  RUNNING,
+  SHARED_CHAT,
+  SHARED_POST,
+  widgetState,
+} from "./made-up.ts";
 
 const isFrame = (value: unknown): value is RawFrame | null =>
   value === null || (typeof value === "object" && "unreadable" in value);
@@ -59,5 +67,56 @@ describe("readFrame", () => {
     ["another app", { widgetState: { plan: "gold", items: [1, 2] } }],
   ])("ignores a frame with %s", (_name, openai) => {
     expect(read(openai)).toBeNull();
+  });
+});
+
+/** Runs it in a page where ChatGPT gives this answer. */
+async function readPage(
+  status: number,
+  answer: unknown,
+): Promise<{ asked: string[]; frames: RawFrame[] }> {
+  const asked: string[] = [];
+  const response = { status, ok: status === 200, json: () => Promise.resolve(answer) };
+  const fetch = (path: string): Promise<object> => {
+    asked.push(path);
+    return Promise.resolve(response);
+  };
+  const result: unknown = await runInNewContext(
+    `(${readShared.toString()})("/shared").then((frames) => JSON.stringify(frames))`,
+    { fetch },
+  );
+  const frames: unknown = JSON.parse(String(result));
+  if (!Array.isArray(frames)) throw new Error(`Got ${String(result)}`);
+  return {
+    asked,
+    frames: frames.filter((frame) => isFrame(frame)).filter((frame) => frame !== null),
+  };
+}
+const textOf = ({ report_message: message }: typeof LANES): string | undefined =>
+  message.content.parts[0];
+
+describe("readShared", () => {
+  test("finds the report in a shared report", async () => {
+    const { asked, frames } = await readPage(200, SHARED_POST);
+    expect(asked).toEqual(["/shared"]);
+    expect(frames.map((frame) => frame.text)).toEqual([textOf(FERRIES)]);
+    expect(frames[0]?.createdAt).toBe(FERRIES.report_message.create_time);
+    expect(frames[0]?.references).toHaveLength(3);
+  });
+
+  test("finds every report in a shared chat once, old and new", async () => {
+    const { frames } = await readPage(200, SHARED_CHAT);
+    expect(frames.map((frame) => frame.text)).toEqual([textOf(FERRIES), textOf(BUSES)]);
+  });
+
+  test("finds nothing in a chat without reports, or that is gone", async () => {
+    expect((await readPage(200, { mapping: { a: { message: { metadata: {} } } } })).frames).toEqual(
+      [],
+    );
+    expect((await readPage(404, null)).frames).toEqual([]);
+  });
+
+  test("says when ChatGPT refuses", async () => {
+    expect((await readPage(403, null)).frames).toMatchObject([{ unreadable: true }]);
   });
 });

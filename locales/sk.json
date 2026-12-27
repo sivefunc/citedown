@@ -16,7 +16,7 @@
   "noReport": "Nie je tu žiadna správa",
   "noReportHint": "Otvorte čet v ChatGPT s dokončenou správou z Deep Research.",
   "running": "Táto správa ešte nie je hotová",
-  "unreadable": "Túto správu sa nedá prečítať",
+  "unreadable": "Táto správa sa nedá prečítať",
   "unreadableHint": "ChatGPT možno zmenil formát. Pozrite sa po novšej verzii Citedown.",
   "access": "Citedown potrebuje prístup k ChatGPT",
   "allow": "Povoliť",

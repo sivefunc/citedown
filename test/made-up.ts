@@ -228,5 +228,60 @@ This one points nowhere safe. ${draft.cite({ title: "Script", url: "javascript:a
 `,
 );
 
+const OLD_TEXT = `# Harbor ferries
+
+Ferries carry one in ten commuters.【3†L10-L18】【7†embed_image】 Fares fell in spring.【5†L1-L4】
+`;
+const OLD_REFERENCES = [
+  {
+    matched_text: "【3†L10-L18】",
+    type: "webpage_extended",
+    title: "Ferry counts",
+    url: "https://example.com/ferries#:~:text=one%20in%20ten",
+  },
+  {
+    matched_text: "【7†embed_image】",
+    type: "image_inline",
+    clicked_from_url: "https://example.com/harbor",
+    clicked_from_title: "The harbor",
+  },
+  {
+    matched_text: "【5†L1-L4】",
+    type: "webpage_extended",
+    title: "Fares",
+    url: "https://example.com/fares",
+  },
+];
+
+/** The older kind of report, from before they had their own frame. */
+export const FERRIES = widgetState(OLD_TEXT, OLD_REFERENCES);
+
+const ferries = {
+  id: "message-1",
+  create_time: FERRIES.report_message.create_time,
+  content: { content_type: "text", parts: [OLD_TEXT] },
+  metadata: { is_async_task_result_message: true, content_references: OLD_REFERENCES },
+};
+const question = { id: "message-0", content: { parts: ["Who rides?"] }, metadata: {} };
+
+/** What ChatGPT answers for a shared report, /s/dr_…. */
+export const SHARED_POST = { post: { attachments: [{ kind: "message", messages: [ferries] }] } };
+
+/** What it answers for a shared chat, /share/…, here with an older and a newer report. */
+export const SHARED_CHAT = {
+  title: "Shared chat",
+  mapping: { a: { message: question }, b: { message: ferries } },
+  linear_conversation: [
+    { message: question },
+    { message: ferries },
+    {
+      message: {
+        id: "message-2",
+        metadata: { chatgpt_sdk: { widget_state: JSON.stringify(BUSES) } },
+      },
+    },
+  ],
+};
+
 /** The ones with a file in test/expected for each link style. */
-export const REPORTS = { LANES, BUSES, COFFEE, TEA, RAIN, QUEUES, MARKS };
+export const REPORTS = { LANES, BUSES, COFFEE, TEA, RAIN, QUEUES, MARKS, FERRIES };

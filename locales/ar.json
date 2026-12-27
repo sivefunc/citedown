@@ -1,9 +1,9 @@
 {
-  "description": "احفظ تقارير Deep Research بصيغة Markdown مع ربط كل اقتباس بمصدره.",
+  "description": "احفظ تقارير Deep Research بصيغة Markdown مع ربط كل استشهاد بمصدره.",
   "reading": "جارٍ قراءة التقرير…",
   "sources": "المصادر: $1",
   "words": "الكلمات: $1",
-  "missing": "اقتباسات بلا رابط: $1",
+  "missing": "استشهادات بلا رابط: $1",
   "download": "تنزيل",
   "copy": "نسخ",
   "saved": "تم الحفظ",

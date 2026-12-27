@@ -51,10 +51,18 @@ function webSources(reference: Bag): Source[] {
   }
   if (found.size > 0) return [...found.values()];
 
-  // Without pages, ChatGPT's own text for the citation may still have a link: ([Title](address)).
-  const [, title, address] = /\[([^\]]*)\]\(([^)\s]+)\)/.exec(text(reference["alt"])) ?? [];
-  const url = cleanUrl(reference["url"]) || cleanUrl(address);
-  return url ? [{ url, title: text(reference["title"]) || text(title) || url }] : [];
+  // Older reports have one address per citation, or the page an image came from. As a last resort,
+  // ChatGPT's own text for the citation may have a link: ([Title](address)).
+  const [, altTitle, altUrl] = /\[([^\]]*)\]\(([^)\s]+)\)/.exec(text(reference["alt"])) ?? [];
+  for (const [address, title] of [
+    [reference["url"], reference["title"]],
+    [reference["clicked_from_url"], reference["clicked_from_title"]],
+    [altUrl, altTitle],
+  ]) {
+    const url = cleanUrl(address);
+    if (url) return [{ url, title: text(title) || url }];
+  }
+  return [];
 }
 
 function parseCitation(reference: Bag): Citation | null {

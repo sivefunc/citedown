@@ -18,7 +18,7 @@
   "running": "To poročilo še ni končano",
   "unreadable": "Tega poročila ni mogoče prebrati",
   "unreadableHint": "ChatGPT je morda spremenil obliko. Poiščite novejšo različico programa Citedown.",
-  "access": "Citedown potrebuje dostop do ChatGPT",
+  "access": "Citedown potrebuje dostop do ChatGPT-ja",
   "allow": "Dovoli",
   "failed": "Nekaj je šlo narobe. Poskusite znova."
 }

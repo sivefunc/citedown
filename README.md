@@ -16,7 +16,7 @@ Save ChatGPT's Deep Research reports as Markdown, with every citation linked to 
 
 ## Use it
 
-1. Open a ChatGPT chat that has a finished Deep Research report.
+1. Open a ChatGPT chat that has a finished Deep Research report, or a shared report.
 2. Click the Citedown icon.
 3. Click **Download** or **Copy**.
 

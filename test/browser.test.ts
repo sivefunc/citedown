@@ -3,7 +3,7 @@ import { afterEach, describe, expect, spyOn, test } from "bun:test";
 
 import type { RawFrame } from "../src/reader.ts";
 import { saveFile } from "../src/save.ts";
-import { readActiveTab, type TabContent } from "../src/tab.ts";
+import { readActiveTab, sharedPath, type TabContent } from "../src/tab.ts";
 import { CHAT, rawFrame } from "./helpers.ts";
 import { BUSES, LANES } from "./made-up.ts";
 
@@ -68,6 +68,37 @@ const stop = (error: string): object => ({
   id: 3,
   state: { current: "interrupted" },
   error: { current: error },
+});
+
+describe("a shared page", () => {
+  test.each([
+    ["https://chatgpt.com/s/dr_made-up", "/backend-api/share/post/resolve/dr_made-up"],
+    ["https://chatgpt.com/share/made-up?a=1", "/backend-api/share/made-up"],
+    ["https://chatgpt.com/share/made-up/", "/backend-api/share/made-up"],
+    ["https://chatgpt.com/c/made-up", null],
+    ["https://chatgpt.com/g/project/c/made-up", null],
+    ["https://chatgpt.com/share/../../elsewhere", null],
+    ["https://chatgpt.com/", null],
+  ])("%p", (url, path) => {
+    expect(sharedPath(url)).toBe(path);
+  });
+
+  test("is read once, from the page itself and not its frames", async () => {
+    const asked: object[] = [];
+    setChrome({
+      tabs: { query: () => Promise.resolve([{ id: 7, url: "https://chatgpt.com/s/dr_made-up" }]) },
+      scripting: {
+        executeScript: (injection: object) => {
+          asked.push(injection);
+          return Promise.resolve([{ result: [] }]);
+        },
+      },
+    });
+    expect(await readActiveTab()).toEqual({ kind: "none", final: true });
+    expect(asked).toMatchObject([
+      { target: { tabId: 7 }, args: ["/backend-api/share/post/resolve/dr_made-up"] },
+    ]);
+  });
 });
 
 describe("saveFile", () => {

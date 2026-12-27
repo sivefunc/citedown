@@ -1,9 +1,9 @@
 {
-  "description": "I-save ang mga ulat ng Deep Research bilang Markdown, may link sa pinagmulan ang bawat sipi.",
+  "description": "I-save ang mga ulat ng Deep Research bilang Markdown, may link sa pinagmulan ang bawat citation.",
   "reading": "Binabasa ang ulat…",
   "sources": "Mga pinagmulan: $1",
   "words": "Mga salita: $1",
-  "missing": "Mga siping walang link: $1",
+  "missing": "Mga citation na walang link: $1",
   "download": "I-download",
   "copy": "Kopyahin",
   "saved": "Na-save",

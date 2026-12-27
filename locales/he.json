@@ -14,7 +14,7 @@
   "header": "הוספת כותרת, תאריך וקישור לצ'אט",
   "chooseReport": "בחירת דוח",
   "noReport": "אין כאן דוח",
-  "noReportHint": "יש לפתוח צ'אט ב-ChatGPT שיש בו דוח Deep Research גמור.",
+  "noReportHint": "יש לפתוח צ'אט ב-ChatGPT שיש בו דוח Deep Research שהושלם.",
   "running": "הדוח הזה עדיין לא מוכן",
   "unreadable": "אי אפשר לקרוא את הדוח הזה",
   "unreadableHint": "ייתכן ש-ChatGPT שינה את הפורמט. כדאי לחפש גרסה חדשה יותר של Citedown.",

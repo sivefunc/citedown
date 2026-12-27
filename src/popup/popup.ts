@@ -126,7 +126,7 @@ async function look(): Promise<void> {
   if (content.kind === "running") showNotice("running");
   else if (content.kind === "unreadable") showNotice("unreadable", "unreadableHint");
   else showNotice("noReport", "noReportHint");
-  setTimeout(start, RETRY_MS);
+  if (!content.final) setTimeout(start, RETRY_MS);
 }
 
 function start(): void {

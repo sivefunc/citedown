@@ -11,7 +11,7 @@ import { type Browser, type HTTPRequest, launch as launchBrowser, type Page } fr
 import { type Browser as Name, BROWSERS } from "../scripts/manifest.ts";
 import { toMarkdown } from "../src/markdown.ts";
 import { CHAT, toReport } from "./helpers.ts";
-import { BUSES, LANES, RUNNING } from "./made-up.ts";
+import { BUSES, LANES, RUNNING, SHARED_CHAT, SHARED_POST } from "./made-up.ts";
 
 const ROOT = `${import.meta.dir}/..`;
 const SHOTS = `${ROOT}/shots`;
@@ -33,6 +33,12 @@ interface Shown {
   footnotes: boolean;
   reports: string[];
 }
+
+/** What the recreated ChatGPT answers for its shared pages. */
+const SHARED: Record<string, object> = {
+  "/backend-api/share/post/resolve/dr_made-up": SHARED_POST,
+  "/backend-api/share/made-up": SHARED_CHAT,
+};
 
 const isShown = (value: unknown): value is Shown =>
   typeof value === "object" && value !== null && "notice-title" in value;
@@ -119,6 +125,9 @@ async function launch(name: Name, downloads: string): Promise<Browser> {
 async function answer(request: HTTPRequest, widgets: Widget[]): Promise<void> {
   const url = new URL(request.url());
   if (url.protocol !== "https:") return request.continue();
+  const shared = SHARED[url.pathname];
+  if (shared)
+    return request.respond({ contentType: "application/json", body: JSON.stringify(shared) });
   const widget = widgets[Number(/^app-(\d+)/.exec(url.hostname)?.[1])];
   const body = widget ? sandboxHtml(widget) : chatHtml(widgets);
   return request.respond({ contentType: "text/html; charset=utf-8", body });
@@ -142,9 +151,9 @@ class Session {
     this.#chat = chat;
   }
 
-  static async start(browser: Browser, widgets: Widget[]): Promise<Session> {
+  static async start(browser: Browser, widgets: Widget[], url = CHAT): Promise<Session> {
     const chat = await newPage(browser, widgets);
-    await chat.goto(CHAT, { waitUntil: "load" });
+    await chat.goto(url, { waitUntil: "load" });
     const session = new Session(browser, chat);
     await session.reopen();
     return session;
@@ -246,6 +255,18 @@ async function testTwoReports(browser: Browser, name: Name): Promise<void> {
   await session.end();
 }
 
+async function testShared(browser: Browser): Promise<void> {
+  const post = await Session.start(browser, [], "https://chatgpt.com/s/dr_made-up");
+  await post.waitFor(
+    "reads a shared report",
+    ({ title, meta }) => title === "Harbor ferries" && meta.startsWith("Sources: 3 · "),
+  );
+  await post.end();
+  const chat = await Session.start(browser, [], "https://chatgpt.com/share/made-up");
+  await chat.waitFor("reads every report in a shared chat", ({ reports }) => reports.length === 2);
+  await chat.end();
+}
+
 async function testNotice(
   browser: Browser,
   name: Name,
@@ -265,6 +286,7 @@ async function run(name: Name): Promise<void> {
     console.log(`${name} ${await browser.version()}`);
     await testOneReport(browser, name, downloads);
     await testTwoReports(browser, name);
+    await testShared(browser);
     const running = [{ displayMode: "inline", widgetState: RUNNING }];
     await testNotice(browser, name, running, "This report isn't finished yet");
     await testNotice(browser, name, [], "No report here");

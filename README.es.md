@@ -16,7 +16,7 @@ Guarda los informes de Deep Research de ChatGPT en Markdown, con cada cita enlaz
 
 ## Cómo se usa
 
-1. Abre un chat de ChatGPT que tenga un informe de Deep Research terminado.
+1. Abre un chat de ChatGPT que tenga un informe de Deep Research terminado, o un informe compartido.
 2. Haz clic en el icono de Citedown.
 3. Haz clic en **Descargar** o **Copiar**.
 

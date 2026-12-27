@@ -5,7 +5,7 @@
 const query = chrome.tabs.query.bind(chrome.tabs);
 // A tab can't be its own popup, so it reads the chat's tab instead of the active one.
 chrome.tabs.query = async () =>
-  (await query({})).filter((tab) => tab.url?.startsWith("https://chatgpt.com/c/"));
+  (await query({})).filter((tab) => /^https:\/\/chatgpt\.com\/(c|s|share)\//.test(tab.url ?? ""));
 
 const visibleText = (id) => {
   const element = document.getElementById(id);

@@ -55,3 +55,51 @@ export function readFrame(): RawFrame | null {
     unreadable: false,
   };
 }
+
+/**
+ * Runs in a shared report's page, which has no frames: the page asks ChatGPT for the report, and
+ * this asks for the same thing. `path` is that address.
+ *
+ * Like `readFrame`, it can't use anything outside its body.
+ */
+// eslint-disable-next-line unicorn/consistent-function-scoping -- its helpers travel with it
+export async function readShared(path: string): Promise<RawFrame[]> {
+  type Bag = Record<string, unknown>;
+  const isBag = (value: unknown): value is Bag => typeof value === "object" && value !== null;
+  const frame = (message: Bag | null): RawFrame => {
+    const { content, metadata } = message ?? {};
+    const parts = isBag(content) ? content["parts"] : null;
+    return {
+      open: false,
+      planTitle: null,
+      createdAt: message?.["create_time"],
+      text: Array.isArray(parts)
+        ? parts.filter((part) => typeof part === "string").join("\n\n")
+        : null,
+      references: isBag(metadata) ? metadata["content_references"] : null,
+      unreadable: message === null,
+    };
+  };
+
+  const response = await fetch(path);
+  if (response.status === 404) return [];
+  if (!response.ok) return [frame(null)];
+
+  // A shared chat repeats its messages, so they are kept by id.
+  const found = new Map<unknown, RawFrame>();
+  const search = (value: unknown): void => {
+    if (typeof value === "string") {
+      // The state of a report frame travels as text.
+      if (value.startsWith("{") && value.includes('"report_message"')) search(JSON.parse(value));
+      return;
+    }
+    if (!isBag(value)) return;
+    const { report_message: inFrame, metadata } = value;
+    const isReport = isBag(metadata) && metadata["is_async_task_result_message"] === true;
+    const message = isBag(inFrame) ? inFrame : isReport ? value : null;
+    if (message) found.set(message["id"], frame(message));
+    else for (const item of Object.values(value)) search(item);
+  };
+  search(await response.json());
+  return [...found.values()];
+}

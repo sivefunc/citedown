@@ -16,7 +16,7 @@
 
 ## 使用方法
 
-1. 打开一个包含已完成 Deep Research 报告的 ChatGPT 对话。
+1. 打开一个包含已完成 Deep Research 报告的 ChatGPT 对话，或一份分享的报告。
 2. 点击 Citedown 图标。
 3. 点击 **下载** 或 **复制**。
 
