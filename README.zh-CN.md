@@ -9,18 +9,17 @@
 [English](README.md) · [Español](README.es.md) · 中文
 
 [![CI](https://github.com/sivefunc/citedown/actions/workflows/ci.yml/badge.svg)](https://github.com/sivefunc/citedown/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/sivefunc/citedown?color=1d4fc4)](https://github.com/sivefunc/citedown/releases/latest)
-![Chrome 123 or newer](https://img.shields.io/badge/Chrome-123+-4285F4?logo=googlechrome&logoColor=white)
-![Firefox 142 or newer](https://img.shields.io/badge/Firefox-142+-FF7139?logo=firefoxbrowser&logoColor=white)
-![51 languages](https://img.shields.io/badge/languages-51-1d4fc4)
-[![MIT license](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+![Chrome 123 or newer](docs/badges/chrome.svg)
+![Firefox 142 or newer](docs/badges/firefox.svg)
+![51 languages](docs/badges/languages.svg)
+[![MIT license](docs/badges/license.svg)](LICENSE)
 <br>
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Bun 1.5](https://img.shields.io/badge/Bun-1.5-000000?logo=bun&logoColor=white)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-1d4fc4)
-![Tested with Puppeteer](https://img.shields.io/badge/tests-Puppeteer-40B5A4?logo=puppeteer&logoColor=white)
-![Website on Cloudflare](https://img.shields.io/badge/website-Cloudflare-F38020?logo=cloudflare&logoColor=white)
-![No dependencies](https://img.shields.io/badge/dependencies-0-555)
+![TypeScript](docs/badges/typescript.svg)
+![Bun 1.5](docs/badges/bun.svg)
+![Manifest V3](docs/badges/manifest.svg)
+![Tested with Puppeteer 26](docs/badges/puppeteer.svg)
+![Website on Cloudflare](docs/badges/cloudflare.svg)
+![No dependencies](docs/badges/dependencies.svg)
 
 </div>
 
@@ -28,11 +27,12 @@
 
 ChatGPT 可以把报告导出为 Markdown，但会丢掉链接。在每条引用的位置，文件里只有一个离开 ChatGPT 就毫无意义的代码。Citedown 会在那里写上链接。
 
-|                      | 文件中的内容                                                                     |
-| -------------------- | -------------------------------------------------------------------------------- |
-| ChatGPT 的导出       | `每个城市的出行量都上升了。citeturn1search0turn1search4`                         |
-| Citedown，正文内链接 | `每个城市的出行量都上升了。([1](https://example.com), [2](https://example.org))` |
-| Citedown，脚注       | `每个城市的出行量都上升了。[^1][^2]`，来源列表放在文末                           |
+```diff
+- 每个城市的出行量都上升了。citeturn1search0turn1search4
++ 每个城市的出行量都上升了。([1](https://example.com), [2](https://example.org))
+```
+
+如果你更喜欢脚注，它会写成 `[^1][^2]`，并把来源列表放在文末。
 
 在一份真实的报告中，ChatGPT 的导出留下了 71 个代码，而 112 个链接一个都没有；Citedown 保留了全部 112 个。[网站](https://citedown.joan.engineer/zh-CN/)解释了原因并列出依据，还可以试用真正的弹窗。
 
@@ -73,24 +73,21 @@ Citedown 正在 Chrome 应用商店和 Firefox 附加组件商店审核中。在
 
 如果对话中有多份报告，请从列表中选择，全屏打开的那一份排在最前面。如果缺少某一份，请在对话中滚动到它的位置，让 ChatGPT 加载它。
 
-| 选项                     | 作用                               |
-| ------------------------ | ---------------------------------- |
-| 链接                     | 放在正文内，或作为脚注放在文末     |
-| 添加标题、日期和对话链接 | 在文件开头以 YAML 格式写入这些信息 |
+它有两个选项，并会记住你的选择：
 
-Citedown 会使用浏览器的语言，并记住你的选项。
+- **链接：** 放在正文内，或作为脚注放在文末。
+- **添加标题、日期和对话链接：** 在文件开头以 YAML 格式写入这些信息。
+
+Citedown 会使用浏览器的语言。
 
 ## 技术栈
 
 扩展没有任何依赖：你安装的只有本仓库中的代码。
 
-|                                        |                                                                     |
-| -------------------------------------- | ------------------------------------------------------------------- |
-| 语言                                   | [TypeScript](https://www.typescriptlang.org)，严格模式              |
-| 扩展                                   | Manifest V3，Chrome 和 Firefox 共用一套代码                         |
-| 构建、测试、类型检查、代码检查和格式化 | [Bun](https://bun.com) 1.5                                          |
-| 真实浏览器测试                         | [Puppeteer](https://pptr.dev)，使用 Chrome 和 Firefox               |
-| 网站                                   | 纯 HTML 和 CSS，部署在 [Cloudflare](https://workers.cloudflare.com) |
+- **[TypeScript](https://www.typescriptlang.org)**：严格模式，配合 Manifest V3，Chrome 和 Firefox 共用一套代码。
+- **[Bun](https://bun.com)**：用于构建、单元测试、类型检查、代码检查和格式化。
+- **[Puppeteer](https://pptr.dev)**：在真实的 Chrome 和 Firefox 中测试构建好的扩展。
+- **纯 HTML 和 CSS**：用于网站，部署在 [Cloudflare](https://workers.cloudflare.com)。
 
 测试使用虚构的报告，以及 37 份真实报告经过伪装的副本。[贡献指南](CONTRIBUTING.md)（英文）说明了具体做法，以及如何不写代码就修正翻译。
 

@@ -9,18 +9,17 @@
 [English](README.md) · Español · [中文](README.zh-CN.md)
 
 [![CI](https://github.com/sivefunc/citedown/actions/workflows/ci.yml/badge.svg)](https://github.com/sivefunc/citedown/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/sivefunc/citedown?color=1d4fc4)](https://github.com/sivefunc/citedown/releases/latest)
-![Chrome 123 or newer](https://img.shields.io/badge/Chrome-123+-4285F4?logo=googlechrome&logoColor=white)
-![Firefox 142 or newer](https://img.shields.io/badge/Firefox-142+-FF7139?logo=firefoxbrowser&logoColor=white)
-![51 languages](https://img.shields.io/badge/languages-51-1d4fc4)
-[![MIT license](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+![Chrome 123 or newer](docs/badges/chrome.svg)
+![Firefox 142 or newer](docs/badges/firefox.svg)
+![51 languages](docs/badges/languages.svg)
+[![MIT license](docs/badges/license.svg)](LICENSE)
 <br>
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Bun 1.5](https://img.shields.io/badge/Bun-1.5-000000?logo=bun&logoColor=white)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-1d4fc4)
-![Tested with Puppeteer](https://img.shields.io/badge/tests-Puppeteer-40B5A4?logo=puppeteer&logoColor=white)
-![Website on Cloudflare](https://img.shields.io/badge/website-Cloudflare-F38020?logo=cloudflare&logoColor=white)
-![No dependencies](https://img.shields.io/badge/dependencies-0-555)
+![TypeScript](docs/badges/typescript.svg)
+![Bun 1.5](docs/badges/bun.svg)
+![Manifest V3](docs/badges/manifest.svg)
+![Tested with Puppeteer 26](docs/badges/puppeteer.svg)
+![Website on Cloudflare](docs/badges/cloudflare.svg)
+![No dependencies](docs/badges/dependencies.svg)
 
 </div>
 
@@ -28,11 +27,12 @@
 
 ChatGPT puede exportar un informe a Markdown, pero deja los enlaces atrás. Donde va cada cita, el archivo tiene un código que no significa nada fuera de ChatGPT. Citedown escribe el enlace en su lugar.
 
-|                               | En el archivo                                                                                     |
-| ----------------------------- | ------------------------------------------------------------------------------------------------- |
-| Lo que exporta ChatGPT        | `Los viajes subieron en todas las ciudades. citeturn1search0turn1search4`                         |
-| Citedown, enlaces en el texto | `Los viajes subieron en todas las ciudades. ([1](https://example.com), [2](https://example.org))` |
-| Citedown, notas al pie        | `Los viajes subieron en todas las ciudades.[^1][^2]`, con la lista de fuentes al final            |
+```diff
+- Los viajes subieron en todas las ciudades. citeturn1search0turn1search4
++ Los viajes subieron en todas las ciudades. ([1](https://example.com), [2](https://example.org))
+```
+
+Si prefieres notas al pie, escribe `[^1][^2]` y pone la lista de fuentes al final.
 
 En un informe real, lo que exporta ChatGPT conserva 71 códigos y ninguno de los 112 enlaces. Citedown conserva los 112. El [sitio web](https://citedown.joan.engineer/es/) muestra por qué pasa, con sus fuentes y la ventana real para probarla.
 
@@ -73,24 +73,21 @@ Citedown está en revisión en la Chrome Web Store y en Firefox Add-ons. Mientra
 
 Si el chat tiene varios informes, elige uno de la lista. El que está abierto en pantalla completa sale primero. Si falta uno, desplázate hasta él en el chat para que ChatGPT lo cargue.
 
-| Opción                                | Qué cambia                                         |
-| ------------------------------------- | -------------------------------------------------- |
-| Enlaces                               | Dentro del texto, o como notas al pie al final     |
-| Añadir título, fecha y enlace al chat | Empieza el archivo con esos datos, en formato YAML |
+Tiene dos opciones, y las recuerda:
 
-Citedown usa el idioma de tu navegador y recuerda tus opciones.
+- **Enlaces:** dentro del texto, o como notas al pie al final.
+- **Añadir título, fecha y enlace al chat:** empieza el archivo con esos datos, en formato YAML.
+
+Citedown usa el idioma de tu navegador.
 
 ## Con qué está hecho
 
 La extensión no tiene dependencias: lo que instalas es solo el código de este repositorio.
 
-|                                             |                                                                            |
-| ------------------------------------------- | -------------------------------------------------------------------------- |
-| Lenguaje                                    | [TypeScript](https://www.typescriptlang.org), en modo estricto             |
-| Extensión                                   | Manifest V3, un solo código para Chrome y Firefox                          |
-| Compilación, pruebas, tipos, lint y formato | [Bun](https://bun.com) 1.5                                                 |
-| Pruebas en navegadores reales               | [Puppeteer](https://pptr.dev), con Chrome y Firefox                        |
-| Sitio web                                   | HTML y CSS sin frameworks, en [Cloudflare](https://workers.cloudflare.com) |
+- **[TypeScript](https://www.typescriptlang.org)** en modo estricto, con Manifest V3. Un solo código para Chrome y Firefox.
+- **[Bun](https://bun.com)** para compilar, para las pruebas unitarias, los tipos, el lint y el formato.
+- **[Puppeteer](https://pptr.dev)** para probar la extensión compilada en Chrome y Firefox reales.
+- **HTML y CSS sin frameworks** para el sitio web, en [Cloudflare](https://workers.cloudflare.com).
 
 Se prueba con informes inventados y con copias disfrazadas de 37 informes reales. [La guía para colaborar](CONTRIBUTING.md) (en inglés) explica cómo, y cómo corregir una traducción sin escribir código.
 
