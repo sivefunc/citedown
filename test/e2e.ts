@@ -16,7 +16,7 @@ import { BUSES, LANES, RUNNING, type WidgetState } from "./fixture.ts";
 const ROOT = `${import.meta.dir}/..`;
 const SHOTS = `${ROOT}/shots`;
 const CHAT = "https://chatgpt.com/c/made-up";
-const FIREFOX_UUID = "5b0a1a52-6a0e-4c52-9a0b-0d6f4a3f7c11";
+const OPENER = "https://chatgpt.com/open-popup";
 
 interface Widget {
   displayMode: string;
@@ -59,6 +59,21 @@ chrome.tabs.query = async () => (await query({})).filter((tab) => tab.url?.start
     `${copy}/popup.html`,
     html.replace('<script type="module"', '<script src="shim.js"></script><script type="module"'),
   );
+  if (name === "firefox") {
+    // Firefox's automation can't open extension pages, but the extension can.
+    const manifest: unknown = await Bun.file(`${copy}/manifest.json`).json();
+    const background = { scripts: ["opener.js"] };
+    await Bun.write(
+      `${copy}/manifest.json`,
+      JSON.stringify(Object.assign({}, manifest, { background })),
+    );
+    await Bun.write(
+      `${copy}/opener.js`,
+      `chrome.tabs.onUpdated.addListener((id, change) => {
+  if (change.url === "${OPENER}") chrome.tabs.update(id, { url: "/popup.html" });
+});`,
+    );
+  }
   return copy;
 }
 
@@ -84,16 +99,14 @@ async function launch(name: Name, downloads: string): Promise<{ browser: Browser
   }
   const browser = await launchBrowser({
     browser: "firefox",
-    args: ["--remote-allow-system-access"],
     extraPrefsFirefox: {
-      "extensions.webextensions.uuids": JSON.stringify({ "citedown@sivefunc": FIREFOX_UUID }),
       "browser.download.dir": downloads,
       "browser.download.folderList": 2,
       "intl.locale.requested": "en-US",
     },
   });
   await browser.installExtension(extension);
-  return { browser, popup: `moz-extension://${FIREFOX_UUID}/popup.html` };
+  return { browser, popup: OPENER };
 }
 
 async function answer(request: HTTPRequest, widgets: Widget[]): Promise<void> {
@@ -103,10 +116,17 @@ async function answer(request: HTTPRequest, widgets: Widget[]): Promise<void> {
   await request.respond({ contentType: "text/html; charset=utf-8", body });
 }
 
-async function openChat(browser: Browser, widgets: Widget[]): Promise<Page> {
+async function newChatPage(browser: Browser, widgets: Widget[]): Promise<Page> {
   const page = await browser.newPage();
   await page.setRequestInterception(true);
-  page.on("request", (request) => void answer(request, widgets));
+  page.on("request", (request) => {
+    void (request.url().startsWith("https://") ? answer(request, widgets) : request.continue());
+  });
+  return page;
+}
+
+async function openChat(browser: Browser, widgets: Widget[]): Promise<Page> {
+  const page = await newChatPage(browser, widgets);
   await page.goto(CHAT, { waitUntil: "load" });
   return page;
 }
@@ -129,9 +149,10 @@ async function shoot(page: Page, name: string): Promise<void> {
 }
 
 async function openPopup(browser: Browser, url: string): Promise<Page> {
-  const page = await browser.newPage();
+  const page = url === OPENER ? await newChatPage(browser, []) : await browser.newPage();
   await page.setViewport({ width: 320, height: 330, deviceScaleFactor: 2 });
   await page.goto(url);
+  await page.waitForFunction(() => location.pathname === "/popup.html", { timeout: 8000 });
   return page;
 }
 
