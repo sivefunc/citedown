@@ -25,7 +25,7 @@ Save ChatGPT's Deep Research reports as Markdown, with every citation linked to 
 • Clean Markdown: tables, code and formulas work in Obsidian, GitHub, Typora and most editors.
 • Private: nothing leaves your browser.
 
-Open a chat with a finished report, click the icon, and choose Download or Copy.
+Open a chat with a finished report, or a shared report, click the icon, and choose Download or Copy.
 
 Free and open source. Citedown is an independent project. It is not affiliated with, endorsed by or sponsored by OpenAI.
 
@@ -38,7 +38,7 @@ Guarda los informes de Deep Research de ChatGPT en Markdown, con cada cita enlaz
 • Markdown limpio: las tablas, el código y las fórmulas funcionan en Obsidian, GitHub, Typora y casi cualquier editor.
 • Privado: nada sale de tu navegador.
 
-Abre un chat con un informe terminado, haz clic en el icono y elige Descargar o Copiar.
+Abre un chat con un informe terminado, o un informe compartido, haz clic en el icono y elige Descargar o Copiar.
 
 Gratis y de código abierto. Citedown es un proyecto independiente. No está afiliado a OpenAI ni cuenta con su respaldo o patrocinio.
 
@@ -51,7 +51,7 @@ Gratis y de código abierto. Citedown es un proyecto independiente. No está afi
 • 干净的 Markdown：表格、代码和公式可在 Obsidian、GitHub、Typora 及大多数编辑器中使用。
 • 保护隐私：任何内容都不会离开你的浏览器。
 
-打开包含已完成报告的对话，点击图标，然后选择下载或复制。
+打开包含已完成报告的对话，或一份分享的报告，点击图标，然后选择下载或复制。
 
 免费开源。Citedown 是独立项目，与 OpenAI 没有关联，也未获得其认可或赞助。
 
