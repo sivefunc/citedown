@@ -1,0 +1,65 @@
+<img src="icons/128.png" alt="" width="72" />
+
+# Citedown
+
+English · [Español](README.es.md) · [中文](README.zh-CN.md)
+
+Save ChatGPT's Deep Research reports as Markdown, with every citation linked to its source. For Chrome and Firefox.
+
+- **Instant.** It reads the report ChatGPT already loaded in the page, instead of opening citations one by one.
+- **Exact links.** Every citation keeps all its sources, as inline links or as footnotes. If a source is missing, it tells you instead of guessing.
+- **Clean Markdown.** Tables, code and formulas work in Obsidian, GitHub, Typora and most editors.
+- **Private.** Nothing leaves your browser. It only has access to ChatGPT.
+- **51 languages.** It follows your browser's language.
+
+## Use it
+
+1. Open a ChatGPT chat that has a finished Deep Research report.
+2. Click the Citedown icon.
+3. Click **Download** or **Copy**.
+
+If the chat has several reports, choose one from the list. The one open full screen comes first.
+
+| Option                        | What it does                                                         |
+| ----------------------------- | -------------------------------------------------------------------- |
+| Links: Inline                 | `Trips went up ([1](https://example.com), [2](https://example.org))` |
+| Links: Footnotes              | `Trips went up[^1][^2]`, with the list of sources at the end         |
+| Add title, date and chat link | Starts the file with YAML front matter                               |
+
+## Install it
+
+Until it's in the stores, download the zip for your browser from the latest [CI run](https://github.com/sivefunc/citedown/actions/workflows/ci.yml), or [build it](#develop).
+
+- **Chrome, Edge, Brave:** unzip it, open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**.
+- **Firefox, Zen:** open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick the zip. It stays until you close the browser.
+
+It needs Chrome 123 or Firefox 142, or newer.
+
+## Develop
+
+You need [Bun](https://bun.com) 1.5.0. It does everything: types, lint, format, tests and builds.
+
+```sh
+bun install
+bun run build    # dist/chrome, dist/firefox and a zip of each
+bun run verify   # types, lint and format
+bun run fix      # fix lint and format
+bun run test     # unit tests
+bun run e2e      # the built extension in real Chrome and Firefox
+```
+
+For `e2e`, get the browsers first with `bunx puppeteer browsers install chrome` and `firefox`.
+
+| Where             | What                                                           |
+| ----------------- | -------------------------------------------------------------- |
+| `src/reader.ts`   | Runs in the page and picks up the report's data                |
+| `src/report.ts`   | Checks that data and turns it into a report                    |
+| `src/markdown.ts` | Writes the Markdown                                            |
+| `src/popup/`      | The popup                                                      |
+| `locales/`        | One file per language. Corrections are welcome, no code needed |
+
+ChatGPT doesn't document the data Citedown reads, so it can change without notice. If it does, the popup says it can't read the report.
+
+## License
+
+[MIT](LICENSE). Citedown is an independent project. It is not affiliated with, endorsed by or sponsored by OpenAI. [Privacy policy](PRIVACY.md).

@@ -62,20 +62,29 @@ chrome.tabs.query = async () => (await query({})).filter((tab) => tab.url?.start
   return copy;
 }
 
+/** The automation setting for downloads ignores file names, so this uses Chrome's own preference. */
+async function chromeProfile(downloads: string): Promise<string> {
+  const profile = await mkdtemp(join(tmpdir(), "citedown-profile-"));
+  const preferences = { download: { default_directory: downloads, prompt_for_download: false } };
+  await Bun.write(`${profile}/Default/Preferences`, JSON.stringify(preferences));
+  return profile;
+}
+
 async function launch(name: Name, downloads: string): Promise<{ browser: Browser; popup: string }> {
   const extension = await testCopy(name);
   if (name === "chrome") {
     const browser = await launchBrowser({
       pipe: true,
       enableExtensions: true,
+      userDataDir: await chromeProfile(downloads),
       args: ["--lang=en-US", "--no-sandbox"],
-      downloadBehavior: { policy: "allow", downloadPath: downloads },
     });
     const { id } = await browser.installExtension(extension);
     return { browser, popup: `chrome-extension://${id}/popup.html` };
   }
   const browser = await launchBrowser({
     browser: "firefox",
+    args: ["--remote-allow-system-access"],
     extraPrefsFirefox: {
       "extensions.webextensions.uuids": JSON.stringify({ "citedown@sivefunc": FIREFOX_UUID }),
       "browser.download.dir": downloads,
@@ -162,7 +171,7 @@ async function run(name: Name): Promise<void> {
     await popup.click("#download");
     await waitForText(popup, "status", "Saved");
     const [file] = await readdir(downloads);
-    check(file === "Bike lanes in mid-size cities.md", "names the file after the report");
+    check(file === "Bike lanes in mid-size cities.md", `names the file after the report: ${file}`);
     const saved = await Bun.file(join(downloads, file ?? "")).text();
     check(saved === expected(LANES, "inline"), "saves the whole report");
     await shoot(popup, `${name}-saved`);

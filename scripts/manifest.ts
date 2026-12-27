@@ -13,7 +13,7 @@ const BROWSER_KEYS = {
       gecko: {
         // Permanent: Firefox's store ties the add-on to this id.
         id: "citedown@sivefunc",
-        strict_min_version: "140.0",
+        strict_min_version: "142.0",
         data_collection_permissions: { required: ["none"] },
       },
     },
