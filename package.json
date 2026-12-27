@@ -1,0 +1,22 @@
+{
+  "name": "citedown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Save Deep Research reports as Markdown, with every citation linked to its source.",
+  "homepage": "https://github.com/sivefunc/citedown",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "verify": "bun check && bun lint --max-warnings 0 && bun fmt --check",
+    "fix": "bun lint --fix && bun fmt",
+    "test": "bun test test/",
+    "e2e": "bun scripts/build.ts && bun test/e2e.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "@types/chrome": "0.3.10",
+    "puppeteer": "26.3.0"
+  }
+}

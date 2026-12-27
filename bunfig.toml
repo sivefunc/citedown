@@ -1,0 +1,14 @@
+[install]
+exact = true
+
+[fmt]
+printWidth = 100
+sortImports = true
+
+[lint]
+typeAware = true
+
+[lint.categories]
+correctness = "error"
+suspicious = "error"
+perf = "error"

@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Citedown</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main id="notice">
+      <p class="title" id="notice-title"></p>
+      <p class="meta" id="notice-hint" hidden></p>
+      <button class="primary" id="allow" type="button" data-t="allow" hidden></button>
+    </main>
+
+    <main id="report" hidden>
+      <div class="file">
+        <span class="badge" aria-hidden="true">.md</span>
+        <div class="about">
+          <h1 class="title" id="title" dir="auto"></h1>
+          <select class="title" id="picker" hidden></select>
+          <p class="meta" id="meta"></p>
+          <p class="done" id="status" role="status"></p>
+          <p class="warning" id="missing" hidden></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="download" type="button" data-t="download"></button>
+        <button id="copy" type="button" data-t="copy"></button>
+      </div>
+
+      <form id="options">
+        <div class="option" role="radiogroup" aria-labelledby="links-label">
+          <span id="links-label" data-t="links"></span>
+          <span class="choices">
+            <label
+              ><input type="radio" name="links" value="inline" /><span data-t="inline"></span
+            ></label>
+            <label
+              ><input type="radio" name="links" value="footnotes" /><span data-t="footnotes"></span
+            ></label>
+          </span>
+        </div>
+        <label class="option">
+          <span data-t="header"></span>
+          <input type="checkbox" name="header" />
+        </label>
+      </form>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
