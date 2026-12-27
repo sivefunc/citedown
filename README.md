@@ -48,6 +48,8 @@ bun run test     # unit tests
 bun run e2e      # the built extension in real Chrome and Firefox
 ```
 
+All test data is made up, and a test fails if a real site, email or chat gets in. Please never paste a real report. After changing the output on purpose, run `UPDATE=1 bun run test` and read what changed in `test/expected/`.
+
 For `e2e`, get the browsers first with `bunx puppeteer browsers install chrome` and `firefox`.
 
 | Where             | What                                                           |
@@ -55,6 +57,7 @@ For `e2e`, get the browsers first with `bunx puppeteer browsers install chrome` 
 | `src/reader.ts`   | Runs in the page and picks up the report's data                |
 | `src/report.ts`   | Checks that data and turns it into a report                    |
 | `src/markdown.ts` | Writes the Markdown                                            |
+| `test/expected/`  | What each made-up report should turn into                      |
 | `src/popup/`      | The popup                                                      |
 | `locales/`        | One file per language. Corrections are welcome, no code needed |
 

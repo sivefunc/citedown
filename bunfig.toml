@@ -4,6 +4,8 @@ exact = true
 [fmt]
 printWidth = 100
 sortImports = true
+# Written by the converter, so they have to stay exactly as they are.
+ignorePatterns = ["test/expected/"]
 
 [lint]
 typeAware = true

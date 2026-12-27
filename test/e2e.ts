@@ -10,12 +10,11 @@ import { type Browser, type HTTPRequest, launch as launchBrowser, type Page } fr
 
 import { type Browser as Name, BROWSERS } from "../scripts/manifest.ts";
 import { toMarkdown } from "../src/markdown.ts";
-import { parseFrame } from "../src/report.ts";
-import { BUSES, LANES, RUNNING, type WidgetState } from "./fixture.ts";
+import { CHAT, toReport } from "./helpers.ts";
+import { BUSES, LANES, RUNNING } from "./made-up.ts";
 
 const ROOT = `${import.meta.dir}/..`;
 const SHOTS = `${ROOT}/shots`;
-const CHAT = "https://chatgpt.com/c/made-up";
 /** The test copy swaps this page for the popup, because automation can't open it in Firefox. */
 const OPENER = "https://chatgpt.com/open-popup";
 
@@ -195,20 +194,6 @@ class Session {
   }
 }
 
-function expected(state: WidgetState): string {
-  const { create_time: createdAt, content, metadata } = state.report_message;
-  const frame = parseFrame({
-    open: true,
-    planTitle: "",
-    createdAt,
-    text: content.parts[0],
-    references: metadata.content_references,
-    unreadable: false,
-  });
-  if (frame.kind !== "report") throw new Error("The fixture has no report");
-  return toMarkdown(frame.report, { links: "inline", header: true }, CHAT).markdown;
-}
-
 async function testOneReport(browser: Browser, name: Name, downloads: string): Promise<void> {
   const session = await Session.start(browser, [{ displayMode: "inline", widgetState: LANES }]);
   await session.waitFor(
@@ -225,7 +210,8 @@ async function testOneReport(browser: Browser, name: Name, downloads: string): P
   const [file] = await readdir(downloads);
   check(file === "Bike lanes in mid-size cities.md", `names the file after the report: ${file}`);
   const saved = await Bun.file(join(downloads, file ?? "")).text();
-  check(saved === expected(LANES), "saves the whole report");
+  const whole = toMarkdown(toReport(LANES), { links: "inline", header: true }, CHAT).markdown;
+  check(saved === whole, "saves the whole report");
   await session.shoot(`${name}-saved`);
 
   await session.click("input[value=footnotes]");

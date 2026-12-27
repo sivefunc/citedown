@@ -49,9 +49,12 @@ function webSources(reference: Bag): Source[] {
       if (url && !found.has(url)) found.set(url, { url, title: text(page["title"]) || url });
     }
   }
-  const own = cleanUrl(reference["url"]);
-  if (own && !found.has(own)) found.set(own, { url: own, title: text(reference["title"]) || own });
-  return [...found.values()];
+  if (found.size > 0) return [...found.values()];
+
+  // Without pages, ChatGPT's own text for the citation may still have a link: ([Title](address)).
+  const [, title, address] = /\[([^\]]*)\]\(([^)\s]+)\)/.exec(text(reference["alt"])) ?? [];
+  const url = cleanUrl(reference["url"]) || cleanUrl(address);
+  return url ? [{ url, title: text(reference["title"]) || text(title) || url }] : [];
 }
 
 function parseCitation(reference: Bag): Citation | null {
@@ -61,8 +64,8 @@ function parseCitation(reference: Bag): Citation | null {
   const name = text(reference["name"]) || text(reference["file_name"]);
   if (name && String(reference["type"]).includes("file")) return { kind: "file", name };
 
-  const alt = name || text(reference["alt"]);
-  return alt ? { kind: "text", text: alt } : null;
+  const plain = name || text(reference["alt"]);
+  return plain && !plain.includes("](") ? { kind: "text", text: plain } : null;
 }
 
 function parseCitations(value: unknown): Map<string, Citation> {
