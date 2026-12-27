@@ -3,7 +3,7 @@ import { cp, mkdir, rm } from "node:fs/promises";
 
 import { Glob } from "bun";
 
-import { manifest } from "../scripts/manifest.ts";
+import { version } from "../package.json";
 import { type Citation, MARK } from "../src/report.ts";
 import english from "./content/en.json";
 import { removeCodes } from "./page/clean.ts";
@@ -197,31 +197,62 @@ function restRows(text: Text): string {
     .join("\n");
 }
 
-const newer = (text: Text, version: string): string => text.getNewer.replace("{version}", version);
+const RELEASE = `${REPO}/releases/download/v${version}/citedown`;
+const BROWSERS = [
+  {
+    id: "chrome",
+    name: "Chrome",
+    others: ["Edge", "Brave", "Opera", "Vivaldi"],
+    store: STORES.chrome,
+    download: `${RELEASE}-chrome-${version}.zip`,
+    minimum: MINIMUM.chrome,
+    address: "chrome://extensions",
+    steps: ["chrome1", "chrome2", "chrome3"],
+    note: null,
+  },
+  {
+    id: "firefox",
+    name: "Firefox",
+    others: ["Zen"],
+    store: STORES.firefox,
+    download: `${RELEASE}-firefox-${version}.zip`,
+    minimum: MINIMUM.firefox,
+    address: "about:debugging#/runtime/this-firefox",
+    steps: ["firefox1", "firefox2"],
+    note: "firefoxNote",
+  },
+] as const;
+const IN_STORES = STORES.chrome !== null && STORES.firefox !== null;
 
-/** Each browser, its status and what it needs. */
-function browserRows(
-  text: Text,
-): { name: string; url: string | null; status: string; needs: string }[] {
-  const { chrome, firefox } = STORES;
-  return [
-    { name: "Chrome", url: chrome, status: text.getSoon, needs: newer(text, MINIMUM.chrome) },
-    {
-      name: "Edge, Brave, Opera, Vivaldi",
-      url: null,
-      status: text.getSame.replace("{browser}", "Chrome"),
-      needs: newer(text, `Chromium ${MINIMUM.chrome}`),
-    },
-    { name: "Firefox", url: firefox, status: text.getSoon, needs: newer(text, MINIMUM.firefox) },
-    {
-      name: "Zen",
-      url: null,
-      status: text.getSame.replace("{browser}", "Firefox"),
-      needs: newer(text, `Firefox ${MINIMUM.firefox}`),
-    },
-    { name: "Safari", url: null, status: text.getNo, needs: "" },
-  ];
-}
+const icon = (name: string, size: number): string =>
+  `<img src="/browsers/${name.toLowerCase()}.svg" alt="" width="${size}" height="${size}" />`;
+const listOf = (names: readonly string[], lang: string): string =>
+  new Intl.ListFormat(lang, { type: "conjunction" }).format(names);
+
+/** The two buttons at the top. Without a store, they start the download and go to its steps. */
+const heroButtons = (text: Text): string =>
+  BROWSERS.map(({ id, name, store, download }) => {
+    const label = escapeHtml((store ? text.getAdd : text.getDownload).replace("{browser}", name));
+    const target = store ? `href="${store}"` : `href="#${id}" data-download="${download}"`;
+    return `<a class="button" ${target}>${icon(name, 22)}${label}</a>`;
+  }).join("");
+
+/** Each browser with its button and, until it's in the store, how to install it. */
+const browserCards = (text: Text, lang: string): string =>
+  BROWSERS.map(({ id, name, others, store, download, minimum, address, steps, note }) => {
+    const label = escapeHtml((store ? text.getAdd : text.getDownload).replace("{browser}", name));
+    const how = steps.map(
+      (step) =>
+        `<li>${escapeHtml(text[step]).replace("{address}", `<code>${address}</code>`)}</li>`,
+    );
+    return `<article id="${id}">
+  <h3>${icon(name, 44)}${name}</h3>
+  <p class="others">${others.map((other) => icon(other, 20)).join("")}<span>${escapeHtml(text.getAlso.replace("{others}", listOf(others, lang)))}</span></p>
+  <a class="button" href="${store ?? download}">${label}</a>
+  ${store ? "" : `<ol>${how.join("")}</ol>`}
+  <p class="fine">${escapeHtml([text.getNeeds.replace("{version}", minimum), store || !note ? "" : text[note]].filter(Boolean).join(". "))}</p>
+</article>`;
+  }).join("\n");
 
 const questionsOf = (text: Text): [string, string][] => [
   [text.q1, text.a1],
@@ -255,7 +286,7 @@ function aboutPage(page: Page, language: Language, text: Text): object {
     screenshot: `${RAW}/store/screenshot-1.png`,
     applicationCategory: "BrowserApplication",
     operatingSystem: "Chrome, Edge, Brave, Firefox",
-    softwareVersion: String(Reflect.get(manifest("chrome"), "version")),
+    softwareVersion: version,
     license: `${REPO}/blob/main/LICENSE`,
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -321,7 +352,6 @@ async function writePage(page: Page, language: Language): Promise<void> {
   const text = await readText(lang);
   const { path: pagePath, template, title, description } = PAGES[page];
   const cleaned = removeCodes(text.codeExample);
-  const byHand = `${REPO}/blob/main/${language.readme}`;
   const parts: Record<string, string> = {
     ...Object.fromEntries(Object.entries(text).map(([key, value]) => [key, escapeHtml(value)])),
     lang,
@@ -335,7 +365,6 @@ async function writePage(page: Page, language: Language): Promise<void> {
     markdownUrl: `${addressOf(page, language)}index.md`,
     site: SITE,
     repo: REPO,
-    byHand,
     about: JSON.stringify(aboutPage(page, language, text)),
     alternates: [
       ...LANGUAGES.map(
@@ -364,12 +393,10 @@ async function writePage(page: Page, language: Language): Promise<void> {
     popupLanguages: popupLanguages(language.popup),
     join: joinRows(lang, text),
     rest: restRows(text),
-    browsers: browserRows(text)
-      .map(({ name, url, status, needs }) => {
-        const cell = url ? link(url, escapeHtml(text.getOpen)) : escapeHtml(status);
-        return `<tr><th scope="row">${name}</th><td>${cell}</td><td>${escapeHtml(needs)}</td></tr>`;
-      })
-      .join("\n"),
+    heroButtons: heroButtons(text),
+    browsers: browserCards(text, lang),
+    getNote: IN_STORES ? "" : `<p>${escapeHtml(text.getNote)}</p>`,
+    h1: escapeHtml(text.h1).replace(/\{(.+?)\}/, '<span class="brackets">$1</span>'),
     questions: questionsOf(text)
       .map(
         ([question, answer]) =>
@@ -433,10 +460,11 @@ ${linked(text.codeBack, home)}
 ${text.codeClean} ${code}
 `;
   }
-  const browsers = browserRows(text).map(
-    ({ name, url, status, needs }) =>
-      `| ${name} | ${url ? `[${text.getOpen}](${url})` : status} | ${needs} |`,
-  );
+  const browsers = BROWSERS.map(({ name, others, store, download, minimum }) => {
+    const label = (store ? text.getAdd : text.getDownload).replace("{browser}", name);
+    const also = text.getAlso.replace("{others}", listOf(others, language.lang));
+    return `- [${label}](${store ?? download}). ${also}. ${text.getNeeds.replace("{version}", minimum)}.`;
+  });
   const notes = sourcesOf(text).map(([source, url], index) => {
     const proof = index === 1 ? ` \`${EXPORT_LINE}\`` : "";
     return `[^${index + 1}]: ${url ? linked(source, url) : source}${proof}`;
@@ -475,11 +503,7 @@ ${text.restMissing}
 
 ## ${text.getTitle}
 
-| ${text.getBrowser} | ${text.getStatus} | ${text.getNeeds} |
-| --- | --- | --- |
-${browsers.join("\n")}
-
-[${text.getHand}](${REPO}/blob/main/${language.readme}). ${text.getHandNote}
+${IN_STORES ? "" : `${text.getNote} [README](${REPO}/blob/main/${language.readme})\n\n`}${browsers.join("\n")}
 
 ## ${text.questionsTitle}
 

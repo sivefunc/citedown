@@ -150,7 +150,9 @@ sup a {
 }
 
 .button {
-  display: inline-block;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
   padding: 12px 22px;
   border: 0;
   border-radius: 6px;
@@ -244,7 +246,7 @@ sup a {
 
 .head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
   gap: 20px 60px;
   align-items: end;
   padding-block: clamp(32px, 4vw, 56px) clamp(32px, 3.6vw, 48px);
@@ -260,12 +262,42 @@ sup a {
   font-size: clamp(19px, 1.6vw, 21px);
 }
 
+.act .button {
+  padding-inline: 18px;
+}
+
 .act {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
-  align-items: center;
-  margin-top: 20px;
+  gap: 12px;
+  margin-block: 20px 12px;
+}
+
+/* The icon's brackets, around the word that matters */
+.brackets {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.26em;
+}
+
+.brackets::before,
+.brackets::after {
+  position: absolute;
+  top: 0.05em;
+  bottom: -0.08em;
+  width: 0.19em;
+  border: 0.075em solid var(--link);
+  content: "";
+}
+
+.brackets::before {
+  left: 0;
+  border-right: 0;
+}
+
+.brackets::after {
+  right: 0;
+  border-left: 0;
 }
 
 :lang(zh) h1 {
@@ -612,8 +644,7 @@ main > section[id] ~ section,
   table-layout: fixed;
 }
 
-.join th,
-.browsers thead th {
+.join th {
   font: 600 15px/1.4 var(--sans);
 }
 
@@ -693,22 +724,62 @@ main > section[id] ~ section,
 }
 
 .browsers {
-  max-width: 860px;
-  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
 }
 
-.browsers td {
-  color: var(--soft);
+.browsers article {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  justify-items: start;
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--raised);
 }
 
-.by-hand {
+.browsers article:target {
+  border-color: var(--link);
+}
+
+.browsers h3 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.others {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 22px;
+  gap: 8px;
   align-items: center;
-  margin-top: 28px;
   color: var(--soft);
+  font: 16px/1.4 var(--sans);
+}
+
+.others span {
+  margin-left: 4px;
+}
+
+.browsers ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.2em;
   font: 16px/1.5 var(--sans);
+}
+
+.browsers li::marker {
+  color: var(--soft);
+}
+
+.browsers code {
+  font-size: 0.92em;
 }
 
 details {
@@ -887,6 +958,6 @@ footer a {
   }
 
   .browsers {
-    font-size: 17px;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

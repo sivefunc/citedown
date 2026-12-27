@@ -45,31 +45,25 @@ ChatGPT 可以把报告导出为 Markdown，但会丢掉链接。在每条引用
 - 支持别人分享给你的报告
 - 在 ChatGPT 没有给出来源时提示你，而不是猜测
 
-## 支持的浏览器
-
-| 浏览器                      | 状态                       | 要求                    |
-| --------------------------- | -------------------------- | ----------------------- |
-| Chrome                      | Chrome 应用商店审核中      | 123 或更高版本          |
-| Edge、Brave、Opera、Vivaldi | 与 Chrome 相同             | Chromium 123 或更高版本 |
-| Firefox                     | Firefox 附加组件商店审核中 | 142 或更高版本          |
-| Zen                         | 与 Firefox 相同            | Firefox 142 或更高版本  |
-| Safari                      | 暂不支持                   |                         |
-
 ## 安装
 
-在商店审核通过之前，可以手动安装。
+Citedown 正在 Chrome 应用商店和 Firefox 附加组件商店审核中。在此之前，只需一分钟即可手动安装。
 
-**Chrome 及其他 Chromium 浏览器**
+### <img src="site/static/browsers/chrome.svg" alt="" width="22"> Chrome
 
-1. 下载 [citedown-chrome-1.0.0.zip](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-chrome-1.0.0.zip) 并解压。
+<img src="site/static/browsers/edge.svg" alt="" width="20"> <img src="site/static/browsers/brave.svg" alt="" width="20"> <img src="site/static/browsers/opera.svg" alt="" width="20"> <img src="site/static/browsers/vivaldi.svg" alt="" width="20"> 也支持 Edge、Brave、Opera 和 Vivaldi，需要 123 或更高版本。
+
+1. **[下载 Chrome 版](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-chrome-1.0.0.zip)** 并解压。
 2. 打开 `chrome://extensions`，开启**开发者模式**。
 3. 选择**加载已解压的扩展程序**，然后选中该文件夹。
 
-**Firefox 和 Zen**
+### <img src="site/static/browsers/firefox.svg" alt="" width="22"> Firefox
 
-1. 下载 [citedown-firefox-1.0.0.zip](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip)，不要解压。
+<img src="site/static/browsers/zen.svg" alt="" width="20"> 也支持 Zen，需要 142 或更高版本。
+
+1. **[下载 Firefox 版](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip)**，不要解压。
 2. 打开 `about:debugging#/runtime/this-firefox`。
-3. 选择**临时载入附加组件**，然后选中 zip。关闭浏览器后，Firefox 会将其移除。
+3. 选择**临时载入附加组件**，然后选中该文件。关闭浏览器后，Firefox 会将其移除。
 
 ## 使用
 
@@ -108,7 +102,7 @@ Citedown 会使用浏览器的语言，并记住你的选项。
 
 Citedown 是采用 [MIT 许可证](LICENSE)的自由软件。只要保留版权声明，你就可以使用、修改和分享它，包括用于工作。
 
-网站使用的字体 STIX Two Text、Instrument Sans 和 IBM Plex Mono 采用各自的 [Open Font License](site/static/fonts/OFL.txt)。横幅插图由 Codex 制作。
+浏览器标志归其各自所有者所有。网站使用的字体 STIX Two Text、Instrument Sans 和 IBM Plex Mono 采用各自的 [Open Font License](site/static/fonts/OFL.txt)。横幅插图由 Codex 制作。
 
 ## 作者
 

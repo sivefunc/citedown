@@ -45,31 +45,25 @@ Además:
 - funciona con informes que alguien compartió contigo
 - te avisa cuando ChatGPT no da la fuente de una cita, en vez de adivinar
 
-## Dónde está disponible
-
-| Navegador                   | Estado                             | Necesita                 |
-| --------------------------- | ---------------------------------- | ------------------------ |
-| Chrome                      | En revisión en la Chrome Web Store | 123 o más nuevo          |
-| Edge, Brave, Opera, Vivaldi | Igual que en Chrome                | Chromium 123 o más nuevo |
-| Firefox                     | En revisión en Firefox Add-ons     | 142 o más nuevo          |
-| Zen                         | Igual que en Firefox               | Firefox 142 o más nuevo  |
-| Safari                      | No disponible                      |                          |
-
 ## Instalar
 
-Mientras las tiendas lo aprueban, puedes instalarlo a mano.
+Citedown está en revisión en la Chrome Web Store y en Firefox Add-ons. Mientras tanto, puedes instalarlo a mano en un minuto.
 
-**Chrome y otros navegadores Chromium**
+### <img src="site/static/browsers/chrome.svg" alt="" width="22"> Chrome
 
-1. Descarga [citedown-chrome-1.0.0.zip](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-chrome-1.0.0.zip) y descomprímelo.
+<img src="site/static/browsers/edge.svg" alt="" width="20"> <img src="site/static/browsers/brave.svg" alt="" width="20"> <img src="site/static/browsers/opera.svg" alt="" width="20"> <img src="site/static/browsers/vivaldi.svg" alt="" width="20"> También para Edge, Brave, Opera y Vivaldi. Versión 123 o más nueva.
+
+1. **[Descárgalo para Chrome](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-chrome-1.0.0.zip)** y descomprímelo.
 2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
 3. Elige **Cargar descomprimida** y selecciona la carpeta.
 
-**Firefox y Zen**
+### <img src="site/static/browsers/firefox.svg" alt="" width="22"> Firefox
 
-1. Descarga [citedown-firefox-1.0.0.zip](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip). No lo descomprimas.
+<img src="site/static/browsers/zen.svg" alt="" width="20"> También para Zen. Versión 142 o más nueva.
+
+1. **[Descárgalo para Firefox](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip)**, pero no lo descomprimas.
 2. Abre `about:debugging#/runtime/this-firefox`.
-3. Elige **Cargar complemento temporal** y selecciona el zip. Firefox lo quita al cerrar el navegador.
+3. Elige **Cargar complemento temporal** y selecciona el archivo. Firefox lo quita al cerrar el navegador.
 
 ## Usarlo
 
@@ -108,7 +102,7 @@ Nada sale de tu navegador. Citedown no tiene servidor, estadísticas ni anuncios
 
 Citedown es software libre, con la [licencia MIT](LICENSE). Puedes usarlo, cambiarlo y compartirlo, también en el trabajo, mientras conserves el aviso de derechos de autor.
 
-Las fuentes tipográficas del sitio, STIX Two Text, Instrument Sans e IBM Plex Mono, tienen su propia [Open Font License](site/static/fonts/OFL.txt). El dibujo del banner se hizo con Codex.
+Los logos de los navegadores son de sus dueños. Las fuentes tipográficas del sitio, STIX Two Text, Instrument Sans e IBM Plex Mono, tienen su propia [Open Font License](site/static/fonts/OFL.txt). El dibujo del banner se hizo con Codex.
 
 ## Quién lo hace
 

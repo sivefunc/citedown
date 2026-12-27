@@ -86,5 +86,17 @@ function startCleaner(): void {
   });
 }
 
+/** The link itself goes to the steps, which are of no use without the file. */
+function startDownloads(): void {
+  for (const button of document.querySelectorAll<HTMLElement>("[data-download]")) {
+    button.addEventListener("click", () => {
+      const file = document.createElement("a");
+      file.href = button.dataset["download"] ?? "";
+      file.click();
+    });
+  }
+}
+
 startPipeline();
+startDownloads();
 startCleaner();

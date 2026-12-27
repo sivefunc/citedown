@@ -10,9 +10,8 @@
         <h1>{{h1}}</h1>
         <div>
           <p class="lead">{{lead}}</p>
-          <p class="act">
-            <a class="button" href="#install">{{navGet}}</a><span class="fine">{{free}}</span>
-          </p>
+          <p class="act">{{heroButtons}}</p>
+          <p class="fine">{{free}}</p>
         </div>
       </section>
 
@@ -114,22 +113,11 @@
       </section>
 
       <section class="wrap" id="install">
-        <div class="text"><h2>{{getTitle}}</h2></div>
-        <table class="browsers">
-          <thead>
-            <tr>
-              <th scope="col">{{getBrowser}}</th>
-              <th scope="col">{{getStatus}}</th>
-              <th scope="col">{{getNeeds}}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {{browsers}}
-          </tbody>
-        </table>
-        <p class="by-hand">
-          <a class="button" href="{{byHand}}">{{getHand}}</a><span>{{getHandNote}}</span>
-        </p>
+        <div class="text">
+          <h2>{{getTitle}}</h2>
+          {{getNote}}
+        </div>
+        <div class="browsers">{{browsers}}</div>
       </section>
 
       <section class="wrap" id="questions">
