@@ -99,6 +99,7 @@ async function launch(name: Name, downloads: string): Promise<{ browser: Browser
   }
   const browser = await launchBrowser({
     browser: "firefox",
+    args: ["--remote-allow-system-access"],
     extraPrefsFirefox: {
       "browser.download.dir": downloads,
       "browser.download.folderList": 2,
