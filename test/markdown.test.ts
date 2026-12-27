@@ -60,6 +60,21 @@ describe("citations", () => {
     ).toBe("One.\n\nNorthport grew.\n");
   });
 
+  test("in a row are kept apart", () => {
+    const [old, older] = ["【3†L1-L2】", "【4†L5-L6】"];
+    const references = [
+      ...REFERENCES,
+      webpages(old, { title: "C", url: "https://example.com/c" }),
+      webpages(older, { title: "D", url: "https://example.com/d" }),
+    ];
+    expect(convert(`One.${old}${older}`, references)).toBe(
+      "One. ([1](https://example.com/c)) ([2](https://example.com/d))\n",
+    );
+    expect(convert(`One.${A}${B}`, references)).toBe(
+      "One. ([1](https://example.com/a)) ([2](https://example.com/b), [1](https://example.com/a))\n",
+    );
+  });
+
   test("to a file show its name and leave the numbers to the links", () => {
     const file = mark("filecite", "f");
     const references = [...REFERENCES, { matched_text: file, type: "file", name: "plan [v2].pdf" }];

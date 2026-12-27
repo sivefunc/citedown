@@ -25,6 +25,9 @@ const NO_SPACES_SCRIPT =
 const NO_SPACE_AFTER =
   /[\s\u3000-\u303F\uFF00-\uFFEF\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]$/u;
 
+/** Except right after another citation. */
+const AFTER_MARK = /(?:\uE201|†[^】\n]*】)$/;
+
 /** Applies `change` to the prose and leaves code as it is, except for closing a block left open. */
 function outsideCode(markdown: string, change: (prose: string) => string): string {
   let result = "";
@@ -144,7 +147,8 @@ export function toMarkdown(report: Report, options: Options, chatUrl: string): O
     if (citation.kind === "text") return space + citation.text;
     if (options.links === "footnotes") return writeFootnotes(citation, sources);
     const before = prose.slice(0, offset);
-    const gap = space || (before === "" || NO_SPACE_AFTER.test(before) ? "" : " ");
+    const tight = before === "" || (NO_SPACE_AFTER.test(before) && !AFTER_MARK.test(before));
+    const gap = space || (tight ? "" : " ");
     return gap + writeInline(citation, sources);
   };
   const body = outsideCode(report.text.replaceAll("\r\n", "\n"), (prose) =>
