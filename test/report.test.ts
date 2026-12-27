@@ -36,6 +36,17 @@ describe("the title", () => {
     expect(toReport(widgetState(text)).title).toBe(title);
   });
 
+  test("has names but no citations", () => {
+    const [cited, name] = [mark("cite", "a"), mark("entity", "n")];
+    const references = [
+      webpages(cited, { title: "A", url: "https://example.com/a" }),
+      { matched_text: name, type: "entity", name: "Northport" },
+    ];
+    expect(
+      toReport(widgetState(`# Ferries in ${name} ${cited}【4†L1-L2】`, references)).title,
+    ).toBe("Ferries in Northport");
+  });
+
   test("has a last resort", () => {
     const frame = parseFrame({ ...rawFrame(widgetState("Text.")), planTitle: null });
     expect(frame.kind === "report" && frame.report.title).toBe("Deep Research");
@@ -62,6 +73,13 @@ describe("a citation", () => {
     ],
     ["an unsafe link", { alt: "([A](javascript:x))", items: [{ url: "javascript:x" }] }, undefined],
     ["a file", { type: "file", name: "plan.pdf" }, { kind: "file", name: "plan.pdf" }],
+    [
+      "an older file",
+      { type: "webpage_extended", title: "plan.pdf", url: "file://file-0#:~:text=Harbor" },
+      { kind: "file", name: "plan.pdf" },
+    ],
+    ["nothing ChatGPT shows", { type: "hidden", invalid: true }, { kind: "hidden" }],
+    ["an image from a file", { type: "image_inline", clicked_from_url: null }, { kind: "hidden" }],
     ["plain text", { type: "entity", alt: "Northport" }, { kind: "text", text: "Northport" }],
     ["nothing", { type: "entity" }, undefined],
   ])("with %s", (_name, reference, citation) => {

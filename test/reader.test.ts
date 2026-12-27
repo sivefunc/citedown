@@ -109,6 +109,18 @@ describe("readShared", () => {
     expect(frames.map((frame) => frame.text)).toEqual([textOf(FERRIES), textOf(BUSES)]);
   });
 
+  test("takes the title from the task or the plan, for reports without a heading", async () => {
+    const { frames } = await readPage(200, SHARED_CHAT);
+    expect(frames.map((frame) => frame.planTitle)).toEqual(["Harbor study", "Plan title"]);
+  });
+
+  test("ignores answers from Pro mode", async () => {
+    const metadata = { is_async_task_result_message: true, async_task_type: "pro_mode" };
+    expect(
+      (await readPage(200, { a: { id: "1", content: { parts: ["Hi"] }, metadata } })).frames,
+    ).toEqual([]);
+  });
+
   test("finds nothing in a chat without reports, or that is gone", async () => {
     expect((await readPage(200, { mapping: { a: { message: { metadata: {} } } } })).frames).toEqual(
       [],

@@ -4,8 +4,8 @@ exact = true
 [fmt]
 printWidth = 100
 sortImports = true
-# Written by the converter, so they have to stay exactly as they are.
-ignorePatterns = ["test/expected/"]
+# Written by the converter and the collector, so they have to stay exactly as they are.
+ignorePatterns = ["test/expected/", "test/real/*.json"]
 
 [lint]
 typeAware = true

@@ -50,7 +50,12 @@ bun run test     # unit tests
 bun run e2e      # the built extension in real Chrome and Firefox
 ```
 
-All test data is made up, and a test fails if a real site, email or chat gets in. Please never paste a real report. After changing the output on purpose, run `UPDATE=1 bun run test` and read what changed in `test/expected/`.
+Two sets of reports are used to test it, and neither has anything private in it:
+
+- **Made-up ones**, in `test/made-up.ts`, for one thing at a time. `test/expected/` has the file each should turn into. After changing the output on purpose, run `UPDATE=1 bun run test` and read what changed there.
+- **Real ones**, in `test/real/`: 37 public reports in 10 languages, picked because each has something the others don't. `list.json` says what. The copies are disguised: same structure, but every word, number and address is random. `bun run live` checks the originals, once a week too.
+
+To add a real one, put its public link in `list.json` and run `bun run collect`. Never commit a report as it is: a test fails if a real site, email or chat gets in. If one of these reports is yours and you want it out, [open an issue](https://github.com/sivefunc/citedown/issues).
 
 For `e2e`, get the browsers first with `bunx puppeteer browsers install chrome` and `firefox`.
 

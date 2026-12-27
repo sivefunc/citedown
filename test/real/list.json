@@ -1,0 +1,441 @@
+[
+  {
+    "name": "continued-fractions",
+    "link": "https://chatgpt.com/s/dr_680c598d7b2881919325ad976b04191d",
+    "found": "GitHub",
+    "why": "No heading, so the title comes from the task. Formulas",
+    "reports": [
+      {
+        "sources": 4,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "python-src-layout",
+    "link": "https://chatgpt.com/s/dr_6811dcb8b32881919e8a014f3d7a082d",
+    "found": "GitHub",
+    "why": "Short and plain",
+    "reports": [
+      {
+        "sources": 30,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "dependencies-ko",
+    "link": "https://chatgpt.com/s/dr_6815d699b24c8191a9fd8b169b3ec96e",
+    "found": "GitHub",
+    "why": "Korean. One citation ChatGPT hides",
+    "reports": [
+      {
+        "sources": 45,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "rice-planting-ja",
+    "link": "https://chatgpt.com/s/dr_6831f5e74d908191bab285a24a758d75",
+    "found": "GitHub",
+    "why": "Japanese. Uses the brackets 【】 as punctuation, next to citations in the same brackets",
+    "reports": [
+      {
+        "sources": 27,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "cutting-words-ja",
+    "link": "https://chatgpt.com/s/dr_6846b66b897c8191b1487fff485321f0",
+    "found": "GitHub",
+    "why": "Japanese. Images, a table and HTML",
+    "reports": [
+      {
+        "sources": 16,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "one-plus-one",
+    "link": "https://chatgpt.com/s/dr_681cd49337688191ad046d15ba942e72",
+    "found": "GitHub",
+    "why": "Formulas, code and quotes",
+    "reports": [
+      {
+        "sources": 5,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "sales-funnel",
+    "link": "https://chatgpt.com/s/dr_681a5229a0688191bf6b59c734828803",
+    "found": "GitHub",
+    "why": "A citation that comes without a source. Images",
+    "reports": [
+      {
+        "sources": 43,
+        "missing": 1
+      }
+    ]
+  },
+  {
+    "name": "thinking-model",
+    "link": "https://chatgpt.com/s/dr_681cb229a1e48191907fd025ebea9124",
+    "found": "GitHub",
+    "why": "Uploaded files and web pages mixed",
+    "reports": [
+      {
+        "sources": 31,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "paper-summary-zh",
+    "link": "https://chatgpt.com/s/dr_681cbe52e6048191b18bbed8a36370cc",
+    "found": "GitHub",
+    "why": "Chinese. Formulas and images",
+    "reports": [
+      {
+        "sources": 9,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "brain-imaging",
+    "link": "https://chatgpt.com/s/dr_682312aa32948191a8015f948181cb94",
+    "found": "GitHub",
+    "why": "A citation inside the heading. Several that ChatGPT hides",
+    "reports": [
+      {
+        "sources": 12,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "kubernetes-zh",
+    "link": "https://chatgpt.com/s/dr_68254991ee40819186be1158df3caaea",
+    "found": "GitHub",
+    "why": "Chinese. Tables and quotes",
+    "reports": [
+      {
+        "sources": 33,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "launch-campaign",
+    "link": "https://chatgpt.com/s/dr_6829ae6330a88191bb4969ac4af5e72e",
+    "found": "GitHub",
+    "why": "The longest: 266 citations",
+    "reports": [
+      {
+        "sources": 117,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "image-detection-tr",
+    "link": "https://chatgpt.com/s/dr_682f948cd2488191a7d29ee7662a19a2",
+    "found": "GitHub",
+    "why": "Turkish. Starts with an image. Code",
+    "reports": [
+      {
+        "sources": 20,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "wallet-login",
+    "link": "https://chatgpt.com/s/dr_6832c4452044819187e5f0cd4c3d4966",
+    "found": "GitHub",
+    "why": "Code, HTML and images of its own",
+    "reports": [
+      {
+        "sources": 14,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "guids",
+    "link": "https://chatgpt.com/s/dr_683d8b0ceee08191a448a177b272a88b",
+    "found": "GitHub",
+    "why": "Code next to many citations",
+    "reports": [
+      {
+        "sources": 31,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "quit-rates",
+    "link": "https://chatgpt.com/s/dr_684bd073355481918424438b0bf62635",
+    "found": "GitHub",
+    "why": "No heading. One big table",
+    "reports": [
+      {
+        "sources": 33,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "no-sources",
+    "link": "https://chatgpt.com/s/dr_6855884431cc8191a3fdaa5cfc1eb4fd",
+    "found": "GitHub",
+    "why": "No citations at all, but its text explains what they look like",
+    "reports": [
+      {
+        "sources": 0,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "private-equity",
+    "link": "https://chatgpt.com/s/dr_6867e124ab648191b57dfb0ab2b6524c",
+    "found": "GitHub",
+    "why": "Every citation is an uploaded file",
+    "reports": [
+      {
+        "sources": 1,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "model-timeline-zh",
+    "link": "https://chatgpt.com/s/dr_686c719f30f48191a9f0348e552f600f",
+    "found": "GitHub",
+    "why": "Chinese. Very short, mostly images",
+    "reports": [
+      {
+        "sources": 16,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "drones",
+    "link": "https://chatgpt.com/s/dr_687bdcce142481918d82561f093c7d40",
+    "found": "GitHub",
+    "why": "ChatGPT hides 131 of its 132 citations",
+    "reports": [
+      {
+        "sources": 1,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "irrigation-pt",
+    "link": "https://chatgpt.com/s/dr_689bba874974819181ffa67acd75dec3",
+    "found": "GitHub",
+    "why": "Portuguese",
+    "reports": [
+      {
+        "sources": 11,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "open-source-tools-fr",
+    "link": "https://chatgpt.com/s/dr_689efa8dac7081919d19826aaae2aedf",
+    "found": "GitHub",
+    "why": "French",
+    "reports": [
+      {
+        "sources": 25,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "sqlite",
+    "link": "https://chatgpt.com/s/dr_68b5cbc6410c8191b858927cf40cd81f",
+    "found": "Hacker News",
+    "why": "Code and long addresses",
+    "reports": [
+      {
+        "sources": 37,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "content-managers",
+    "link": "https://chatgpt.com/s/dr_68d5fc62f4148191afcb9dc8a333e280",
+    "found": "GitHub",
+    "why": "Wide tables",
+    "reports": [
+      {
+        "sources": 51,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "game-design-cs",
+    "link": "https://chatgpt.com/s/dr_68dd00b5025c8191aed7b6b0ac662337",
+    "found": "GitHub",
+    "why": "Czech",
+    "reports": [
+      {
+        "sources": 12,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "trading-robot-vi",
+    "link": "https://chatgpt.com/s/dr_68f680c36030819192d9ab1bca75b3ae",
+    "found": "GitHub",
+    "why": "Vietnamese. Citations inside code",
+    "reports": [
+      {
+        "sources": 11,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "social-dynamics",
+    "link": "https://chatgpt.com/s/dr_6948dc77a43081919f29eb20fe93a89f",
+    "found": "GitHub",
+    "why": "Uploaded files, uploaded images and hidden citations",
+    "reports": [
+      {
+        "sources": 3,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "erdos-872",
+    "link": "https://chatgpt.com/share/698d3a81-723c-8006-b4ef-788e69f87260",
+    "found": "GitHub",
+    "why": "Names marked by ChatGPT. Formulas",
+    "reports": [
+      {
+        "sources": 10,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "pro-answer",
+    "link": "https://chatgpt.com/share/698e992b-f44c-800b-a819-f899e83da2fd",
+    "found": "Hacker News",
+    "why": "Not a report: an answer from Pro mode, which looks almost the same",
+    "reports": []
+  },
+  {
+    "name": "erdos-325",
+    "link": "https://chatgpt.com/share/69ae2aa8-1eac-8003-b208-71fb3127bd7e",
+    "found": "GitHub",
+    "why": "Names and formulas",
+    "reports": [
+      {
+        "sources": 22,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "sdk-design-ko",
+    "link": "https://chatgpt.com/share/69ba3c57-25e8-8004-ac86-8a29d7d18340",
+    "found": "GitHub",
+    "why": "Korean",
+    "reports": [
+      {
+        "sources": 25,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "agent-tools-zh",
+    "link": "https://chatgpt.com/share/69c60854-2b64-83aa-b91d-c4ceff5055c6",
+    "found": "GitHub",
+    "why": "Chinese. Names marked by ChatGPT",
+    "reports": [
+      {
+        "sources": 53,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "drone-telemetry",
+    "link": "https://chatgpt.com/share/69e559a3-7124-838b-b59b-8ace921cf7c2",
+    "found": "GitHub",
+    "why": "Names, code and tables",
+    "reports": [
+      {
+        "sources": 32,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "gatherings",
+    "link": "https://chatgpt.com/share/6a46d41f-c498-83eb-8402-1ae1e015bdf3",
+    "found": "GitHub",
+    "why": "Several sources in most citations",
+    "reports": [
+      {
+        "sources": 58,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "digestion-ru",
+    "link": "https://chatgpt.com/share/6a6f1203-39c0-83eb-9914-a8ad3a798504",
+    "found": "GitHub",
+    "why": "Russian",
+    "reports": [
+      {
+        "sources": 60,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "test-harness-ja",
+    "link": "https://chatgpt.com/share/6aa1ebbb-ab30-83ee-808c-b59dbaf90b3d",
+    "found": "GitHub",
+    "why": "Japanese. 45 citations to files that a shared chat hides",
+    "reports": [
+      {
+        "sources": 12,
+        "missing": 0
+      }
+    ]
+  },
+  {
+    "name": "context-engineering-zh",
+    "link": "https://chatgpt.com/share/6b17ee2c-fa18-83ea-969c-10cbc5a81b0d",
+    "found": "GitHub",
+    "why": "Chinese. From December 2026",
+    "reports": [
+      {
+        "sources": 29,
+        "missing": 0
+      }
+    ]
+  }
+]

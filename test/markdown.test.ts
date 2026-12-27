@@ -41,6 +41,21 @@ describe("citations", () => {
     expect(missing).toBe(1);
   });
 
+  test("that ChatGPT hides are left out without a warning", () => {
+    const hidden = "【4†L1-L2】";
+    const report = toReport(
+      widgetState(`One.${hidden} Two.`, [{ matched_text: hidden, type: "hidden" }]),
+    );
+    expect(toMarkdown(report, INLINE, CHAT)).toMatchObject({ markdown: "One. Two.\n", missing: 0 });
+  });
+
+  test.each(["【note】", "【†】", "【source†lines】", "【心】"])(
+    "aren't confused with %p",
+    (text) => {
+      expect(convert(`One ${text} two.`)).toBe(`One ${text} two.\n`);
+    },
+  );
+
   test("in the older bracket style work too", () => {
     const old = "【12†L3-L9】";
     expect(
@@ -118,6 +133,21 @@ describe("code", () => {
   ])("%s stays as it is", (_name, code) => {
     expect(convert(code)).toBe(`${code}\n`);
   });
+
+  test.each(["inline", "footnotes"] as const)(
+    "with a citation inside gets its address (%s)",
+    (links) => {
+      const file = mark("filecite", "f");
+      const references = [...REFERENCES, { matched_text: file, type: "file", name: "plan.pdf" }];
+      const text = `\`\`\`js\nlimit = 90; // adults${B}\nrate = 2; // ${file}\n\`\`\``;
+      const report = toReport(widgetState(text, references));
+      expect(toMarkdown(report, { links, header: false }, CHAT)).toMatchObject({
+        markdown:
+          "```js\nlimit = 90; // adults (https://example.com/b, https://example.com/a)\nrate = 2; // (plan.pdf)\n```\n",
+        sources: 3,
+      });
+    },
+  );
 
   test("ends where it should, so the text after it is converted", () => {
     expect(convert(`\`\`\`\n\\(x\\)\n\`\`\`\n\n\\(y\\) ${A}`, REFERENCES)).toBe(

@@ -66,12 +66,12 @@ export function readFrame(): RawFrame | null {
 export async function readShared(path: string): Promise<RawFrame[]> {
   type Bag = Record<string, unknown>;
   const isBag = (value: unknown): value is Bag => typeof value === "object" && value !== null;
-  const frame = (message: Bag | null): RawFrame => {
+  const frame = (message: Bag | null, title?: unknown): RawFrame => {
     const { content, metadata } = message ?? {};
     const parts = isBag(content) ? content["parts"] : null;
     return {
       open: false,
-      planTitle: null,
+      planTitle: title,
       createdAt: message?.["create_time"],
       text: Array.isArray(parts)
         ? parts.filter((part) => typeof part === "string").join("\n\n")
@@ -94,11 +94,19 @@ export async function readShared(path: string): Promise<RawFrame[]> {
       return;
     }
     if (!isBag(value)) return;
-    const { report_message: inFrame, metadata } = value;
-    const isReport = isBag(metadata) && metadata["is_async_task_result_message"] === true;
-    const message = isBag(inFrame) ? inFrame : isReport ? value : null;
-    if (message) found.set(message["id"], frame(message));
-    else for (const item of Object.values(value)) search(item);
+    const { report_message: inFrame, plan, metadata } = value;
+    if (isBag(inFrame)) {
+      found.set(inFrame["id"], frame(inFrame, isBag(plan) ? plan["title"] : null));
+      return;
+    }
+    // Pro answers carry the same flag, but with another type. The oldest reports have no type.
+    const task =
+      isBag(metadata) && metadata["is_async_task_result_message"] === true ? metadata : null;
+    if (task && (task["async_task_type"] ?? "research") === "research") {
+      found.set(value["id"], frame(value, task["async_task_title"]));
+      return;
+    }
+    for (const item of Object.values(value)) search(item);
   };
   search(await response.json());
   return [...found.values()];

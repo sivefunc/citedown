@@ -260,7 +260,12 @@ const ferries = {
   id: "message-1",
   create_time: FERRIES.report_message.create_time,
   content: { content_type: "text", parts: [OLD_TEXT] },
-  metadata: { is_async_task_result_message: true, content_references: OLD_REFERENCES },
+  metadata: {
+    is_async_task_result_message: true,
+    async_task_type: "research",
+    async_task_title: "Harbor study",
+    content_references: OLD_REFERENCES,
+  },
 };
 const question = { id: "message-0", content: { parts: ["Who rides?"] }, metadata: {} };
 

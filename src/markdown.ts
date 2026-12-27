@@ -1,4 +1,4 @@
-import type { Citation, Report } from "./report.ts";
+import { type Citation, MARK, type Report } from "./report.ts";
 
 export interface Options {
   links: "inline" | "footnotes";
@@ -16,8 +16,6 @@ export interface Output {
 
 const CODE =
   /^[ \t>]*(`{3,}|~{3,})[^\n]*\n(?:[\s\S]*?(^[ \t>]*\1[`~]*[ \t]*$)|[\s\S]*)|(?<!`)(`+)(?!`)[^\n]*?[^`\n]\3(?!`)/gm;
-/** ChatGPT's private marks: `cite…` between two private characters, or the older 【1†L2-L3】. */
-const MARK = /([ \t]*)(\uE200([^\uE201\uE202]*)[^\uE201]*\uE201|【[^】\n]*†[^】\n]*】)/g;
 const NO_SPACES_SCRIPT =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 
@@ -28,17 +26,21 @@ const NO_SPACE_AFTER =
 /** Except right after another citation. */
 const AFTER_MARK = /(?:\uE201|†[^】\n]*】)$/;
 
-/** Applies `change` to the prose and leaves code as it is, except for closing a block left open. */
-function outsideCode(markdown: string, change: (prose: string) => string): string {
+/** Changes prose and code separately, and closes a block of code left open. */
+function convertParts(
+  markdown: string,
+  changeProse: (prose: string) => string,
+  changeCode: (code: string) => string,
+): string {
   let result = "";
   let end = 0;
   for (const match of markdown.matchAll(CODE)) {
     const [code, fence, closing] = match;
-    result += change(markdown.slice(end, match.index));
-    result += fence && closing === undefined ? `${code.trimEnd()}\n${fence}` : code;
+    result += changeProse(markdown.slice(end, match.index));
+    result += changeCode(fence && closing === undefined ? `${code.trimEnd()}\n${fence}` : code);
     end = match.index + code.length;
   }
-  return result + change(markdown.slice(end));
+  return result + changeProse(markdown.slice(end));
 }
 
 /** `\[x\]` and `\(x\)` only render on ChatGPT. `$$x$$` and `$x$` render almost everywhere. */
@@ -59,11 +61,13 @@ const escapeUrl = (url: string): string =>
 /** Numbers sources in the order they first appear. */
 class Sources {
   readonly #numbers = new Map<string, number>();
-  readonly #files = new Set<string>();
+  readonly #unnumbered = new Set<string>();
   readonly notes: string[] = [];
 
   get count(): number {
-    return this.#numbers.size + this.#files.size;
+    let { size } = this.#numbers;
+    for (const key of this.#unnumbered) if (!this.#numbers.has(key)) size += 1;
+    return size;
   }
 
   number(key: string, note: string): number {
@@ -75,17 +79,19 @@ class Sources {
     return next;
   }
 
-  /** Inline, a file goes by its name, so it doesn't take a number. */
-  addFile(name: string): void {
-    this.#files.add(name);
+  /** For what is written out in full: a file's name between the text, or anything inside code. */
+  add(key: string): void {
+    this.#unnumbered.add(key);
   }
 }
 
-type Cited = Exclude<Citation, { kind: "text" }>;
+type Cited = Extract<Citation, { kind: "web" | "file" }>;
+
+const fileKey = (name: string): string => `file:${name}`;
 
 function writeInline(citation: Cited, sources: Sources): string {
   if (citation.kind === "file") {
-    sources.addFile(citation.name);
+    sources.add(fileKey(citation.name));
     return `(${escapeText(citation.name)})`;
   }
   const links = citation.sources.map(
@@ -96,12 +102,22 @@ function writeInline(citation: Cited, sources: Sources): string {
 
 function writeFootnotes(citation: Cited, sources: Sources): string {
   if (citation.kind === "file") {
-    return `[^${sources.number(`file:${citation.name}`, escapeText(citation.name))}]`;
+    return `[^${sources.number(fileKey(citation.name), escapeText(citation.name))}]`;
   }
   return citation.sources
     .map(({ url, title }) => sources.number(url, `[${escapeText(title)}](${escapeUrl(url)})`))
     .map((number) => `[^${number}]`)
     .join("");
+}
+
+/** Links don't work inside code, so the addresses go in plain, usually in a comment. */
+function writeInCode(citation: Cited, sources: Sources): string {
+  if (citation.kind === "file") {
+    sources.add(fileKey(citation.name));
+    return `(${citation.name})`;
+  }
+  for (const { url } of citation.sources) sources.add(url);
+  return `(${citation.sources.map(({ url }) => escapeUrl(url)).join(", ")})`;
 }
 
 function countWords(markdown: string): number {
@@ -144,6 +160,7 @@ export function toMarkdown(report: Report, options: Options, chatUrl: string): O
       if (kind === undefined || kind.includes("cite")) missing += 1;
       return "";
     }
+    if (citation.kind === "hidden") return "";
     if (citation.kind === "text") return space + citation.text;
     if (options.links === "footnotes") return writeFootnotes(citation, sources);
     const before = prose.slice(0, offset);
@@ -151,10 +168,19 @@ export function toMarkdown(report: Report, options: Options, chatUrl: string): O
     const gap = space || (tight ? "" : " ");
     return gap + writeInline(citation, sources);
   };
-  const body = outsideCode(report.text.replaceAll("\r\n", "\n"), (prose) =>
-    fixMath(prose)
-      .replaceAll(MARK, replaceMark)
-      .replaceAll(/\n{3,}/g, "\n\n"),
+  const replaceInCode = (whole: string, _space: string, mark: string): string => {
+    const citation = report.citations.get(mark);
+    if (!citation) return whole;
+    if (citation.kind === "hidden") return "";
+    return ` ${citation.kind === "text" ? citation.text : writeInCode(citation, sources)}`;
+  };
+  const body = convertParts(
+    report.text.replaceAll("\r\n", "\n"),
+    (prose) =>
+      fixMath(prose)
+        .replaceAll(MARK, replaceMark)
+        .replaceAll(/\n{3,}/g, "\n\n"),
+    (code) => code.replaceAll(MARK, replaceInCode),
   ).trim();
 
   const notes =
