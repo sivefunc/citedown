@@ -47,19 +47,17 @@ Además:
 
 ## Instalar
 
-Citedown está en revisión en la Chrome Web Store y en Firefox Add-ons. Mientras tanto, puedes instalarlo a mano en un minuto.
-
 ### <img src="site/static/browsers/chrome.svg" alt="" width="22"> Chrome
 
 <img src="site/static/browsers/edge.svg" alt="" width="20"> <img src="site/static/browsers/brave.svg" alt="" width="20"> <img src="site/static/browsers/opera.svg" alt="" width="20"> <img src="site/static/browsers/vivaldi.svg" alt="" width="20"> También para Edge, Brave, Opera y Vivaldi. Versión 123 o más nueva.
 
-1. **[Descárgalo para Chrome](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-chrome-1.0.0.zip)** y descomprímelo.
-2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
-3. Elige **Cargar descomprimida** y selecciona la carpeta.
+**[Añádelo desde la Chrome Web Store](https://chromewebstore.google.com/detail/citedown-deep-research-to/nfhemaddelljopennhbagphnmlcfbaab)**
 
 ### <img src="site/static/browsers/firefox.svg" alt="" width="22"> Firefox
 
 <img src="site/static/browsers/zen.svg" alt="" width="20"> También para Zen. Versión 142 o más nueva.
+
+Firefox Add-ons todavía lo está revisando. Mientras tanto, instálalo a mano:
 
 1. **[Descárgalo para Firefox](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip)**, pero no lo descomprimas.
 2. Abre `about:debugging#/runtime/this-firefox`.

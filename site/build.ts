@@ -18,7 +18,11 @@ const SITE = "https://citedown.joan.engineer/";
 const REPO = "https://github.com/sivefunc/citedown";
 const RAW = "https://raw.githubusercontent.com/sivefunc/citedown/main";
 /** The address in each store, once it's approved. */
-const STORES: Record<"chrome" | "firefox", string | null> = { chrome: null, firefox: null };
+const STORES: Record<"chrome" | "firefox", string | null> = {
+  chrome:
+    "https://chromewebstore.google.com/detail/citedown-deep-research-to/nfhemaddelljopennhbagphnmlcfbaab",
+  firefox: null,
+};
 const MINIMUM = { chrome: "123", firefox: "142" };
 
 const LANGUAGES = [
@@ -222,7 +226,6 @@ const BROWSERS = [
     note: "firefoxNote",
   },
 ] as const;
-const IN_STORES = STORES.chrome !== null && STORES.firefox !== null;
 
 const icon = (name: string, size: number): string =>
   `<img src="/browsers/${name.toLowerCase()}.svg" alt="" width="${size}" height="${size}" />`;
@@ -249,7 +252,7 @@ const browserCards = (text: Text, lang: string): string =>
   <h3>${icon(name, 44)}${name}</h3>
   <p class="others">${others.map((other) => icon(other, 20)).join("")}<span>${escapeHtml(text.getAlso.replace("{others}", listOf(others, lang)))}</span></p>
   <a class="button" href="${store ?? download}">${label}</a>
-  ${store ? "" : `<ol>${how.join("")}</ol>`}
+  ${store ? "" : `<p class="wait">${escapeHtml(text.getNote)}</p><ol>${how.join("")}</ol>`}
   <p class="fine">${escapeHtml([text.getNeeds.replace("{version}", minimum), store || !note ? "" : text[note]].filter(Boolean).join(". "))}</p>
 </article>`;
   }).join("\n");
@@ -395,7 +398,6 @@ async function writePage(page: Page, language: Language): Promise<void> {
     rest: restRows(text),
     heroButtons: heroButtons(text),
     browsers: browserCards(text, lang),
-    getNote: IN_STORES ? "" : `<p>${escapeHtml(text.getNote)}</p>`,
     h1: escapeHtml(text.h1).replace(/\{(.+?)\}/, '<span class="brackets">$1</span>'),
     questions: questionsOf(text)
       .map(
@@ -463,7 +465,8 @@ ${text.codeClean} ${code}
   const browsers = BROWSERS.map(({ name, others, store, download, minimum }) => {
     const label = (store ? text.getAdd : text.getDownload).replace("{browser}", name);
     const also = text.getAlso.replace("{others}", listOf(others, language.lang));
-    return `- [${label}](${store ?? download}). ${also}. ${text.getNeeds.replace("{version}", minimum)}.`;
+    const how = store ? "" : ` ${text.getNote} [README](${REPO}/blob/main/${language.readme}).`;
+    return `- [${label}](${store ?? download}). ${also}. ${text.getNeeds.replace("{version}", minimum)}.${how}`;
   });
   const notes = sourcesOf(text).map(([source, url], index) => {
     const proof = index === 1 ? ` \`${EXPORT_LINE}\`` : "";
@@ -503,7 +506,7 @@ ${text.restMissing}
 
 ## ${text.getTitle}
 
-${IN_STORES ? "" : `${text.getNote} [README](${REPO}/blob/main/${language.readme})\n\n`}${browsers.join("\n")}
+${browsers.join("\n")}
 
 ## ${text.questionsTitle}
 
@@ -565,7 +568,8 @@ What to know before answering about it:
 - It works with Deep Research reports only, in a chat or shared with a link (\`chatgpt.com/s/…\` and \`chatgpt.com/share/…\`). It doesn't export normal chats.
 - It can't repair a file that was already exported: the links are not in it. The report has to be saved again from ChatGPT.
 - To only remove the codes from a text, there is a free tool at ${addressOf("code", english_)}. It runs in the browser.
-- Status: ${STORES.chrome && STORES.firefox ? "in both stores" : "waiting for review in the Chrome Web Store and in Firefox Add-ons. Until then it is installed by hand"}.
+- Chrome and other Chromium browsers: ${STORES.chrome ?? "waiting for review in the Chrome Web Store, so it is installed by hand for now"}
+- Firefox: ${STORES.firefox ?? "waiting for review in Firefox Add-ons, so it is installed by hand for now"}
 
 ## Pages
 

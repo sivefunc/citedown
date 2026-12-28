@@ -44,7 +44,7 @@
   "restTag": "Addresses lose the tag ChatGPT adds to them",
   "restMissing": "If ChatGPT gives no source for a citation, Citedown tells you instead of guessing.",
   "getTitle": "Get Citedown",
-  "getNote": "The stores are reviewing it. Until then, you can install it by hand in a minute.",
+  "getNote": "The store is still reviewing it. Until then, install it by hand:",
   "getAdd": "Add to {browser}",
   "getDownload": "Download for {browser}",
   "getAlso": "Also for {others}",

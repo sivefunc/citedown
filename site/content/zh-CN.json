@@ -44,7 +44,7 @@
   "restTag": "去掉 ChatGPT 在网址中添加的标记",
   "restMissing": "如果 ChatGPT 没有给出某条引用的来源，Citedown 会提示你，而不是猜测。",
   "getTitle": "获取 Citedown",
-  "getNote": "商店正在审核。在此之前，只需一分钟即可手动安装。",
+  "getNote": "商店仍在审核。在此之前，请手动安装：",
   "getAdd": "添加到 {browser}",
   "getDownload": "下载 {browser} 版",
   "getAlso": "也支持 {others}",

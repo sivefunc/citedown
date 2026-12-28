@@ -767,6 +767,10 @@ main > section[id] ~ section,
   margin-left: 4px;
 }
 
+.wait {
+  font: 16px/1.5 var(--sans);
+}
+
 .browsers ol {
   display: grid;
   gap: 6px;

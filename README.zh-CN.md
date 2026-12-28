@@ -47,19 +47,17 @@ ChatGPT 可以把报告导出为 Markdown，但会丢掉链接。在每条引用
 
 ## 安装
 
-Citedown 正在 Chrome 应用商店和 Firefox 附加组件商店审核中。在此之前，只需一分钟即可手动安装。
-
 ### <img src="site/static/browsers/chrome.svg" alt="" width="22"> Chrome
 
 <img src="site/static/browsers/edge.svg" alt="" width="20"> <img src="site/static/browsers/brave.svg" alt="" width="20"> <img src="site/static/browsers/opera.svg" alt="" width="20"> <img src="site/static/browsers/vivaldi.svg" alt="" width="20"> 也支持 Edge、Brave、Opera 和 Vivaldi，需要 123 或更高版本。
 
-1. **[下载 Chrome 版](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-chrome-1.0.0.zip)** 并解压。
-2. 打开 `chrome://extensions`，开启**开发者模式**。
-3. 选择**加载已解压的扩展程序**，然后选中该文件夹。
+**[从 Chrome 应用商店添加](https://chromewebstore.google.com/detail/citedown-deep-research-to/nfhemaddelljopennhbagphnmlcfbaab)**
 
 ### <img src="site/static/browsers/firefox.svg" alt="" width="22"> Firefox
 
 <img src="site/static/browsers/zen.svg" alt="" width="20"> 也支持 Zen，需要 142 或更高版本。
+
+Firefox 附加组件商店仍在审核。在此之前，请手动安装：
 
 1. **[下载 Firefox 版](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip)**，不要解压。
 2. 打开 `about:debugging#/runtime/this-firefox`。

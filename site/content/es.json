@@ -44,7 +44,7 @@
   "restTag": "Las direcciones pierden la etiqueta que les añade ChatGPT",
   "restMissing": "Si ChatGPT no da la fuente de una cita, Citedown te avisa en vez de adivinar.",
   "getTitle": "Consigue Citedown",
-  "getNote": "Las tiendas lo están revisando. Mientras tanto, puedes instalarlo a mano en un minuto.",
+  "getNote": "La tienda todavía lo está revisando. Mientras tanto, instálalo a mano:",
   "getAdd": "Añadir a {browser}",
   "getDownload": "Descargar para {browser}",
   "getAlso": "También para {others}",
