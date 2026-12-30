@@ -57,11 +57,7 @@ ChatGPT 可以把报告导出为 Markdown，但会丢掉链接。在每条引用
 
 <img src="site/static/browsers/zen.svg" alt="" width="20"> 也支持 Zen，需要 142 或更高版本。
 
-Firefox 附加组件商店仍在审核。在此之前，请手动安装：
-
-1. **[下载 Firefox 版](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip)**，不要解压。
-2. 打开 `about:debugging#/runtime/this-firefox`。
-3. 选择**临时载入附加组件**，然后选中该文件。关闭浏览器后，Firefox 会将其移除。
+**[从 Firefox 附加组件商店添加](https://addons.mozilla.org/firefox/addon/citedown/)**
 
 ## 使用
 

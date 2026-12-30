@@ -57,11 +57,7 @@ Además:
 
 <img src="site/static/browsers/zen.svg" alt="" width="20"> También para Zen. Versión 142 o más nueva.
 
-Firefox Add-ons todavía lo está revisando. Mientras tanto, instálalo a mano:
-
-1. **[Descárgalo para Firefox](https://github.com/sivefunc/citedown/releases/download/v1.0.0/citedown-firefox-1.0.0.zip)**, pero no lo descomprimas.
-2. Abre `about:debugging#/runtime/this-firefox`.
-3. Elige **Cargar complemento temporal** y selecciona el archivo. Firefox lo quita al cerrar el navegador.
+**[Añádelo desde Firefox Add-ons](https://addons.mozilla.org/firefox/addon/citedown/)**
 
 ## Usarlo
 

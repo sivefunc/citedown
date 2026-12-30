@@ -21,7 +21,7 @@ const RAW = "https://raw.githubusercontent.com/sivefunc/citedown/main";
 const STORES: Record<"chrome" | "firefox", string | null> = {
   chrome:
     "https://chromewebstore.google.com/detail/citedown-deep-research-to/nfhemaddelljopennhbagphnmlcfbaab",
-  firefox: null,
+  firefox: "https://addons.mozilla.org/firefox/addon/citedown/",
 };
 const MINIMUM = { chrome: "123", firefox: "142" };
 
